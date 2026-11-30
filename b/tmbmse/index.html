@@ -68,7 +68,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:cente
   function pad(x){return x<10?'0'+x:''+x}
   function tick(){
     var s=Math.max(0,Math.floor((T-Date.now())/1000));
-    if(s<=0){ document.getElementById('cd').style.display='none'; document.getElementById('msg').textContent='Sono sveglio. Venite al calendario.'; return; }
+    if(s<=1800){ location.replace('/a/?chi=filippo'); return; }
     var d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60);
     document.getElementById('d').textContent=d; document.getElementById('h').textContent=pad(h); document.getElementById('m').textContent=pad(m);
   }

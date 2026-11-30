@@ -1,25 +1,45 @@
-<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cervello</title>
-<style>body{margin:0;background:#0b1633;color:#e8ecf7;font:17px/1.45 -apple-system,system-ui,sans-serif;text-align:center;padding:40px 20px}
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cervello</title><meta name="robots" content="noindex,nofollow">
+<style>body{margin:0;background:#0b1633;color:#e8ecf7;font:17px/1.45 -apple-system,system-ui,sans-serif;text-align:center;padding:34px 20px}
 button{display:block;width:100%;max-width:420px;margin:14px auto;padding:18px;font:700 19px -apple-system,system-ui;border:0;border-radius:14px;background:#e7b54a;color:#1a1006}
-button.sec{background:#24376a;color:#e8ecf7}.ok{color:#7fd38a;font-weight:600}.no{color:#e58a8a;font-weight:600}small{color:#8a96b8;display:block;margin-top:22px}
-#log{margin-top:10px;font-size:15px}</style></head><body>
-<div id="st">Cervello del calendario · versione di prova 2</div>
+button.sec{background:#24376a;color:#e8ecf7}.ok{color:#7fd38a;font-weight:600}.no{color:#e58a8a;font-weight:600}
+#log{margin:16px auto 0;max-width:420px;text-align:left;font-size:14px;color:#a9b3cc}#log div{border-top:1px solid #24376a;padding:5px 0}
+small{color:#8a96b8;display:block;margin-top:18px}</style></head><body>
+<div id="st">Cervello del calendario</div>
 <button id="go">Tocca per svegliare il cervello</button>
-<button id="test" class="sec" style="display:none">Prova il carillon (8 secondi)</button>
-<button id="auto" class="sec" style="display:none">Prova automatica: carillon ogni 5 minuti</button>
-<div id="log"></div>
-<small>Versione 2: un solo lettore audio, senza audio di veglia (con le casse a filo non serve).<br>Le funzioni vere arrivano entro il 1° dicembre su questo stesso indirizzo.</small>
-<audio id="a" src="/audio/attesa.mp3" preload="auto" playsinline></audio>
+<button id="test" class="sec" style="display:none">Prova le campanelle</button>
+<div id="info"></div><div id="log"></div>
+<small>Tienimi sempre aperto, in carica, con il blocco automatico su «Mai». Non ricaricare la pagina durante la serata.</small>
+<audio id="a" preload="auto" playsinline></audio>
+<script src="/js/cs.js?v=1"></script>
 <script>
-var a=document.getElementById('a'),go=document.getElementById('go'),t=document.getElementById('test'),au=document.getElementById('auto'),s=document.getElementById('st'),lg=document.getElementById('log'),stop=null,n=0,tm=null;
-function ora(){return new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
-function suona(sec,cb){clearTimeout(stop);a.currentTime=0;var p=a.play();if(!p||!p.then){stop=setTimeout(function(){a.pause()},sec*1000);cb&&cb(true);return}
- p.then(function(){stop=setTimeout(function(){a.pause()},sec*1000);cb&&cb(true)}).catch(function(e){cb&&cb(false,e)})}
-go.addEventListener('click',function(){suona(3,function(ok,e){if(ok){s.innerHTML='<span class="ok">Cervello sveglio · audio sbloccato</span>';go.style.display='none';t.style.display='';au.style.display='';lg.textContent='Dovresti aver sentito 3 secondi di carillon.'}
- else s.innerHTML='<span class="no">Audio bloccato ('+(e&&e.name)+'): controlla il silenzioso e tocca di nuovo</span>'})});
-t.addEventListener('click',function(){suona(8,function(ok,e){lg.innerHTML=ok?'<span class="ok">Carillon partito alle '+ora()+'</span>':'<span class="no">Non parte ('+(e&&e.name)+')</span>'})});
-au.addEventListener('click',function(){if(tm){clearInterval(tm);tm=null;au.textContent='Prova automatica: carillon ogni 5 minuti';lg.textContent='Prova automatica fermata.';return}
- tm=setInterval(function(){suona(5,function(ok,e){if(ok){n++;lg.innerHTML='<span class="ok">Suonato da solo '+n+' volte · ultima alle '+ora()+'</span>'}else lg.innerHTML='<span class="no">Bloccato da Safari alle '+ora()+' ('+(e&&e.name)+')</span>'})},300000);
- au.textContent='Ferma la prova automatica';lg.textContent='Prova automatica attiva: il primo carillon alle '+new Date(Date.now()+300000).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+'.'});
-a.addEventListener('error',function(){lg.innerHTML='<span class="no">Il file audio non si carica: controlla la rete</span>'});
+(function(){
+  var a=document.getElementById('a'),st=document.getElementById('st'),info=document.getElementById('info'),lg=document.getElementById('log');
+  var last=-1,coda=[],busy=false,alive=false,lastOk=0;
+  function ora(){return new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
+  function log(t){var d=document.createElement('div');d.textContent=ora()+' · '+t;lg.insertBefore(d,lg.firstChild);while(lg.children.length>12)lg.removeChild(lg.lastChild)}
+  function voce(t){return new Promise(function(res){if(!t||!window.speechSynthesis)return res();var u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=.95;
+    var v=speechSynthesis.getVoices().filter(function(x){return /^it/i.test(x.lang)})[0];if(v)u.voice=v;u.onend=u.onerror=function(){res()};speechSynthesis.speak(u);setTimeout(res,30000)})}
+  function file(id){return new Promise(function(res,rej){if(!id)return rej();var done=false;
+    a.onended=function(){if(!done){done=true;res()}};a.onerror=function(){if(!done){done=true;rej()}};
+    a.src='/audio/v/'+id+'.mp3';a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){if(!done){done=true;rej()}});setTimeout(function(){if(!done){done=true;res()}},90000)})}
+  function next(){if(busy||!coda.length)return;busy=true;var c=coda.shift();var m=/^s(\d+)_sveglia$/.exec(c.audio||'');if(m&&!c.testo)c.testo='Buonasera, squadra! Sono sveglio. Appoggiate un telefono sul cassetto '+m[1]+'.';
+    file(c.audio).then(function(){log('▶ '+(c.audio||'testo'))},function(){if(c.testo){log('🗣 '+c.testo.slice(0,60));return voce(c.testo)}log('– nessun audio per '+c.audio)})
+      .then(function(){busy=false;setTimeout(next,400)})}
+  function veloce(){var h=new Date().getHours();return h>=20||h<1||(h>=6&&h<9)}
+  function poll(){CS.api({a:'brain',last:last<0?999999:last},10000).then(function(r){
+      lastOk=Date.now();
+      if(last<0){last=r.ultimo;log('collegato · ultimo comando '+last)}
+      else (r.cmds||[]).forEach(function(c){if(c.id>last){last=c.id;coda.push(c)}});
+      next();info.innerHTML='<span class="ok">Collegato</span> · sera '+r.sera+' · '+ora();
+    }).catch(function(){info.innerHTML='<span class="no">Non raggiungo il motore</span> · '+ora()})
+    .finally(function(){setTimeout(poll,veloce()?2500:30000)})}
+  document.getElementById('go').onclick=function(){
+    a.src='/audio/v/campanelle.mp3';var p=a.play();
+    try{var u=new SpeechSynthesisUtterance(' ');speechSynthesis.speak(u)}catch(e){}
+    (p&&p.then?p:Promise.resolve()).then(function(){
+      st.innerHTML='<span class="ok">Cervello sveglio</span>';this.style&&0;document.getElementById('go').style.display='none';document.getElementById('test').style.display='';
+      if(!alive){alive=true;poll()}
+    }).catch(function(e){st.innerHTML='<span class="no">Audio bloccato: controlla il silenzioso e tocca di nuovo</span>'})};
+  document.getElementById('test').onclick=function(){coda.push({audio:'campanelle',testo:''});coda.push({audio:'',testo:'Prova della voce del calendario.'});next()};
+})();
 </script></body></html>

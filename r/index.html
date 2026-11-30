@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Regia</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/css/cs.css?v=1">
+<style>.w{text-align:left}h1{text-align:center}.row{display:flex;gap:8px;flex-wrap:wrap}.row .btn{flex:1 1 45%;margin-top:8px;padding:14px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:13px;color:#dfe6ff}td{border-top:1px solid rgba(169,184,228,.2);padding:5px 4px;vertical-align:top}
+input{width:100%;box-sizing:border-box;font:16px Nunito;padding:12px;border-radius:12px;border:1px solid rgba(169,184,228,.4);background:#13265a;color:#fff}
+.ok{color:#7fd38a}.no{color:#e58a8a}</style></head><body>
+<div class="w"><h1>Regia</h1><div id="app"></div></div>
+<script src="/js/cs.js?v=1"></script>
+<script>
+(function(){
+  var app=document.getElementById('app'),H=CS.esc,key='';try{key=localStorage.getItem('regia_key')||''}catch(e){}
+  function login(msg){app.innerHTML=(msg?'<p class="no">'+msg+'</p>':'')+'<p>Chiave della regia (scheda Stato del Foglio):</p><input id="k" autocomplete="off"><button class="btn" id="ok">Entra</button>';
+    document.getElementById('ok').onclick=function(){key=document.getElementById('k').value.trim();try{localStorage.setItem('regia_key',key)}catch(e){}go()}}
+  function ago(t){if(!t)return 'mai';var s=Math.round((Date.now()-t)/1000);return s<90?s+' s fa':Math.round(s/60)+' min fa'}
+  function hm(t){return new Date(t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
+  function go(cmd,extra){var q={a:'regia',key:key};if(cmd)q.cmd=cmd;for(var k in extra||{})q[k]=extra[k];
+    CS.api(q).then(function(r){if(!r.ok)return login('Chiave sbagliata');draw(r)}).catch(function(){app.insertAdjacentHTML('afterbegin','<p class="no">Motore non raggiungibile</p>')})}
+  function draw(r){var viv=r.cervello&&Date.now()-r.cervello<20000;
+    app.innerHTML='<div class="box"><b>Stasera</b>Sera '+r.sera+' · '+(r.via?'<span class="ok">sveglio</span>':'dorme')+'<br>Cassetto aperto: '+(r.flags.aperto?'sì':'no')+' · appesa: '+(r.flags.appesa?'sì':'no')+' · busta trovata: '+(r.flags.trovato?'sì':'no')+
+      '<br>Cervello: '+(viv?'<span class="ok">vivo</span>':'<span class="no">non risponde</span>')+' ('+ago(r.cervello)+')'+
+      '<br>Tessere: Filippo '+(r.tessere.filippo?'✓':'–')+' · Flavia '+(r.tessere.flavia?'✓':'–')+' · Valentina '+(r.tessere.valentina?'✓':'–')+
+      (r.finta?'<br><span class="no">Data finta attiva: '+H(r.finta)+'</span>':'')+'</div>'+
+      '<div class="row"><button class="btn" data-c="via">Via (sveglia ora)</button><button class="btn" data-c="sblocca">Sblocca la sera</button><button class="btn sec" data-c="azzera">Azzera la sera</button><button class="btn sec" data-c="azzera_tessere">Azzera tessere</button><button class="btn sec" data-c="">Aggiorna</button></div>'+
+      '<div class="box"><b>Fai parlare il calendario</b><input id="t" placeholder="Scrivi una frase"><button class="btn sec" id="say">Dilla dalla cassa</button></div>'+
+      '<div class="box"><b>Data finta (per le prove)</b><input id="f" type="datetime-local"><div class="row"><button class="btn sec" id="fset">Usa questa data</button><button class="btn sec" id="fclr">Torna all’ora vera</button></div></div>'+
+      '<div class="box"><b>Ultimi tocchi</b><table>'+r.registro.map(function(x){return '<tr><td>'+hm(x[0])+'</td><td>'+H(x[2])+' '+H(x[3])+'</td><td>'+H(x[4])+'</td><td>'+H(x[5])+'</td></tr>'}).join('')+'</table></div>';
+    app.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){if(b.dataset.c==='azzera'||b.dataset.c==='azzera_tessere'){if(!window.confirm||true){}}go(b.dataset.c)}});
+    document.getElementById('say').onclick=function(){var t=document.getElementById('t').value.trim();if(t)go('suona',{testo:t})};
+    document.getElementById('fset').onclick=function(){var v=document.getElementById('f').value;if(v)go('finta',{v:new Date(v).toISOString()})};
+    document.getElementById('fclr').onclick=function(){go('finta',{v:''})};
+  }
+  if(key)go();else login();setInterval(function(){if(key&&!document.querySelector('input:focus'))go()},10000);
+})();
+</script></body></html>
