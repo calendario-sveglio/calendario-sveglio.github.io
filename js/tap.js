@@ -48,6 +48,7 @@
         out.innerHTML = '<h1>L’avete trovato!</h1>' + (img ? '<img class="card" src="' + img + '" alt="Carta ' + H(r.carta) + '">' : '') +
           '<p><b style="color:var(--oro)">' + H(r.carta) + '</b></p>' + (r.testo ? '<p>' + H(r.testo) + '</p>' : '') +
           (r.compito ? '<div class="box"><b>Stasera</b>' + H(r.compito) + '</div>' : '') +
+          '<div class="box"><b>📷 Foto della sera</b>Scattate due foto in verticale: una del calendario e una di voi. Finiranno nei due riquadri della pagina di stasera dell’album.</div>' +
           (r.perdomani ? '<div class="box"><b>Per domani</b>' + H(r.perdomani) + '</div>' : '') +
           '<button class="btn sec" id="again">Ascolta di nuovo</button>' + casa();
         document.getElementById('again').onclick = again;

@@ -22,10 +22,10 @@
 <div class="rosso"><div class="g3"></div><div class="g1"></div><div class="g3"></div></div></div>
 <div id="stato" aria-live="polite"><p class="small">Ascolto il calendario…</p></div>
 </div>
-<script src="/js/cs.js?v=1"></script>
+<script src="/js/cs.js?v=2"></script>
 <script>
 (function(){
-  var who=CS.chi(),H=CS.esc,st=document.getElementById('stato'),last='',cdT=null;
+  var FOTO='<div class="box"><b>📷 Foto della sera</b>Scattate due foto <b style="display:inline;color:#fff;text-transform:none;letter-spacing:0;font-size:inherit">in verticale</b>: una del calendario e una di voi. Finiranno nei due riquadri della pagina di stasera dell’album.</div>',who=CS.chi(),H=CS.esc,st=document.getElementById('stato'),last='',cdT=null;
   CS.snow(document.getElementById('snow'));
   if(who) document.getElementById('hi').textContent='Ciao, '+CS.NOMI[who];
   var L=[[1,2,3,4,5,7,8,9,10],[20,21,22,23],[11,12,13,14,15,16,17,18,19]],cols=document.querySelectorAll('.rosso>div');
@@ -36,17 +36,17 @@
     var n=r.sera,html='';
     if(n<1||!r.via){html='<p>Dormo. Mi sveglio alle 21.30.</p><p class="small" id="cd"></p>';}
     else if(n>24){html='<p>Il calendario riposa. Ci vediamo il prossimo Natale.</p>';}
-    else if(!r.aperto){html='<p><b style="color:var(--oro)">Sono sveglio!</b><br>Appoggiate un telefono sul cassetto '+n+'.</p><button class="btn sec" id="nr">Il cassetto non risponde</button>';}
+    else if(!r.aperto){html='<p><b style="color:var(--oro)">Sono sveglio!</b><br>Appoggiate un telefono appena sotto il pomello del cassetto '+n+'.</p><button class="btn sec" id="nr">Il cassetto non risponde</button>';}
     else if(!r.appesa){html='<p>Aprite il cassetto '+n+' e appendete la decorazione a un pomello dell’albero.</p><button class="btn pulse" id="hang">Fatto, appesa!</button>';}
     else if(!r.trovato){html=(r.indizio?'<div class="box"><b>L’indizio</b>'+H(r.indizio)+'</div>':'')+'<p class="small">Quando trovate la busta, appoggiate il telefono sulla sua etichetta.</p><button class="btn sec" id="again">Ascolta di nuovo</button>';}
-    else{var img=CS.carta(n);html=(img?'<img class="card" src="'+img+'" alt="">':'')+'<p><b style="color:var(--oro)">'+H(r.carta)+'</b></p>'+(r.compito?'<div class="box"><b>Stasera</b>'+H(r.compito)+'</div>':'')+(r.perdomani?'<div class="box"><b>Per domani</b>'+H(r.perdomani)+'</div>':'')+'<button class="btn sec" id="again">Ascolta di nuovo</button>';}
+    else{var img=CS.carta(n);html=(img?'<img class="card" src="'+img+'" alt="">':'')+'<p><b style="color:var(--oro)">'+H(r.carta)+'</b></p>'+(r.compito?'<div class="box"><b>Stasera</b>'+H(r.compito)+'</div>':'')+FOTO+(r.perdomani?'<div class="box"><b>Per domani</b>'+H(r.perdomani)+'</div>':'')+'<button class="btn sec" id="again">Ascolta di nuovo</button>';}
     st.innerHTML=html;
     var cd=document.getElementById('cd');if(cd){var tick=function(){cd.textContent='Mancano '+CS.countdown(r.viaAt)};tick();cdT=setInterval(tick,1000)}
     var b;
     if(b=document.getElementById('hang'))b.onclick=function(){b.disabled=true;CS.api({a:'hang',p:who,dev:CS.dev()}).then(load)};
     if(b=document.getElementById('again'))b.onclick=function(){var x=this;x.disabled=true;x.textContent='Il calendario ripete…';CS.api({a:'again',p:who}).finally(function(){setTimeout(function(){x.disabled=false;x.textContent='Ascolta di nuovo'},4000)})};
     if(b=document.getElementById('nr'))b.onclick=function(){var x=this;x.disabled=true;CS.api({a:'noresp',p:who,dev:CS.dev()}).then(function(q){
-      if(q.view==='consiglio'){x.disabled=false;x.textContent='Ancora niente? Tocca di nuovo';st.insertAdjacentHTML('afterbegin','<div class="box"><b>Consiglio</b>Togli la cover, appoggia la parte alta del retro del telefono proprio sul numero e aspetta due secondi. Poi tocca l’avviso che compare in alto.</div>')}
+      if(q.view==='consiglio'){x.disabled=false;x.textContent='Ancora niente? Tocca di nuovo';st.insertAdjacentHTML('afterbegin','<div class="box"><b>Consiglio</b>Appoggia la parte alta del retro del telefono appena sotto il pomello del cassetto e tienilo fermo due secondi (se serve, togli la cover). Poi tocca l’avviso che compare in alto.</div>')}
       else{last='';load()}})};
   }
   function load(){CS.api({a:'state',p:who}).then(function(r){if(r.ok)draw(r)}).catch(function(){})}
