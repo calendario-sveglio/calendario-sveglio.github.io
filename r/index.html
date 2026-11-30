@@ -15,7 +15,7 @@ input{width:100%;box-sizing:border-box;font:16px Nunito;padding:12px;border-radi
   function hm(t){return new Date(t).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
   function go(cmd,extra){var q={a:'regia',key:key};if(cmd)q.cmd=cmd;for(var k in extra||{})q[k]=extra[k];
     CS.api(q).then(function(r){if(!r.ok)return login('Chiave sbagliata');draw(r)}).catch(function(){app.insertAdjacentHTML('afterbegin','<p class="no">Motore non raggiungibile</p>')})}
-  function draw(r){var viv=r.cervello&&Date.now()-r.cervello<20000;
+  function draw(r){var viv=r.cervello&&Date.now()-r.cervello<75000;
     app.innerHTML='<div class="box"><b>Stasera</b>Sera '+r.sera+' · '+(r.via?'<span class="ok">sveglio</span>':'dorme')+'<br>Cassetto aperto: '+(r.flags.aperto?'sì':'no')+' · appesa: '+(r.flags.appesa?'sì':'no')+' · busta trovata: '+(r.flags.trovato?'sì':'no')+
       '<br>Cervello: '+(viv?'<span class="ok">vivo</span>':'<span class="no">non risponde</span>')+' ('+ago(r.cervello)+')'+
       '<br>Tessere: Filippo '+(r.tessere.filippo?'✓':'–')+' · Flavia '+(r.tessere.flavia?'✓':'–')+' · Valentina '+(r.tessere.valentina?'✓':'–')+
