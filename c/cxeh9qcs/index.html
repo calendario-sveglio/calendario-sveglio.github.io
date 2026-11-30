@@ -1,38 +1,25 @@
-<!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<title>Cervello</title>
-<style>
-html,body{margin:0;height:100%;background:#000;color:#9aa6bd;font:16px/1.5 -apple-system,Helvetica,Arial;text-align:center}
-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box}
-button{font:600 20px -apple-system,Helvetica,Arial;padding:18px 28px;border-radius:14px;border:0;background:#E7B54A;color:#2a1a05}
-button.sec{background:#1d2333;color:#cfd6ea;font-size:16px;padding:12px 20px}
-.ok{color:#7fd38a;font-weight:600}.no{color:#e58a8a;font-weight:600}
-small{color:#556}
-</style></head><body>
-<div id="st">Cervello del calendario · versione di prova</div>
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cervello</title>
+<style>body{margin:0;background:#0b1633;color:#e8ecf7;font:17px/1.45 -apple-system,system-ui,sans-serif;text-align:center;padding:40px 20px}
+button{display:block;width:100%;max-width:420px;margin:14px auto;padding:18px;font:700 19px -apple-system,system-ui;border:0;border-radius:14px;background:#e7b54a;color:#1a1006}
+button.sec{background:#24376a;color:#e8ecf7}.ok{color:#7fd38a;font-weight:600}.no{color:#e58a8a;font-weight:600}small{color:#8a96b8;display:block;margin-top:22px}
+#log{margin-top:10px;font-size:15px}</style></head><body>
+<div id="st">Cervello del calendario · versione di prova 2</div>
 <button id="go">Tocca per svegliare il cervello</button>
 <button id="test" class="sec" style="display:none">Prova il carillon (8 secondi)</button>
 <button id="auto" class="sec" style="display:none">Prova automatica: carillon ogni 5 minuti</button>
-<div id="up"></div><div id="log" style="margin-top:8px;font-size:14px"></div>
-<button id="rz" class="sec" style="display:none">Azzera il contatore</button>
-<small>Dopo il tocco il cervello fa suonare di continuo un audio quasi muto,<br>per tenere sveglio il collegamento Bluetooth con la cassa.<br>Le funzioni vere arrivano entro il 1° dicembre su questo stesso indirizzo.</small>
-<audio id="v" src="/audio/veglia.mp3?v=2" loop preload="auto"></audio>
-<audio id="a" src="/audio/attesa.mp3" preload="auto"></audio>
+<div id="log"></div>
+<small>Versione 2: un solo lettore audio, senza audio di veglia (con le casse a filo non serve).<br>Le funzioni vere arrivano entro il 1° dicembre su questo stesso indirizzo.</small>
+<audio id="a" src="/audio/attesa.mp3" preload="auto" playsinline></audio>
 <script>
-var v=document.getElementById('v'),a=document.getElementById('a'),go=document.getElementById('go'),t=document.getElementById('test'),s=document.getElementById('st'),up=document.getElementById('up'),t0;
-function fmt(ms){var m=Math.floor(ms/60000),h=Math.floor(m/60);return (h?h+' h ':'')+(m%60)+' min'}
-go.addEventListener('click',function(){
-  v.volume=1; v.play().then(function(){
-    s.innerHTML='<span class="ok">Cervello sveglio · collegamento tenuto attivo</span>';go.style.display='none';t.style.display='';rz.style.display='';au.style.display='';t0=Date.now();up.textContent='attivo da 0 min';
-    setInterval(function(){up.textContent=(v.paused?'⚠️ audio fermo · ':'')+'attivo da '+fmt(Date.now()-t0)},10000);
-  }).catch(function(e){s.innerHTML='<span class="no">Audio bloccato ('+e.name+'): tocca di nuovo</span>'});
-});
-v.addEventListener('pause',function(){s.innerHTML='<span class="no">L\'audio di veglia si è fermato: tocca per ripartire</span>';go.style.display='';});
-var rz=document.getElementById('rz');rz.addEventListener('click',function(){t0=Date.now();up.textContent='attivo da 0 min'});
-t.addEventListener('click',function(){a.currentTime=0;a.play();setTimeout(function(){a.pause()},8000)});
-var au=document.getElementById('auto'),lg=document.getElementById('log'),n=0,tm=null;
-function suona(){a.currentTime=0;a.play().then(function(){n++;lg.innerHTML='<span class="ok">Suonato da solo '+n+' volte · ultima alle '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+'</span>';setTimeout(function(){a.pause()},5000)}).catch(function(e){lg.innerHTML='<span class="no">Bloccato da Safari alle '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+' ('+e.name+')</span>'})}
-au.addEventListener('click',function(){if(tm){clearInterval(tm);tm=null;au.textContent='Prova automatica: carillon ogni 5 minuti';return}a.play().then(function(){a.pause()}).catch(function(){});tm=setInterval(suona,300000);au.textContent='Ferma la prova automatica';lg.textContent='Prova automatica attiva: il primo carillon tra 5 minuti.'});
+var a=document.getElementById('a'),go=document.getElementById('go'),t=document.getElementById('test'),au=document.getElementById('auto'),s=document.getElementById('st'),lg=document.getElementById('log'),stop=null,n=0,tm=null;
+function ora(){return new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
+function suona(sec,cb){clearTimeout(stop);a.currentTime=0;var p=a.play();if(!p||!p.then){stop=setTimeout(function(){a.pause()},sec*1000);cb&&cb(true);return}
+ p.then(function(){stop=setTimeout(function(){a.pause()},sec*1000);cb&&cb(true)}).catch(function(e){cb&&cb(false,e)})}
+go.addEventListener('click',function(){suona(3,function(ok,e){if(ok){s.innerHTML='<span class="ok">Cervello sveglio · audio sbloccato</span>';go.style.display='none';t.style.display='';au.style.display='';lg.textContent='Dovresti aver sentito 3 secondi di carillon.'}
+ else s.innerHTML='<span class="no">Audio bloccato ('+(e&&e.name)+'): controlla il silenzioso e tocca di nuovo</span>'})});
+t.addEventListener('click',function(){suona(8,function(ok,e){lg.innerHTML=ok?'<span class="ok">Carillon partito alle '+ora()+'</span>':'<span class="no">Non parte ('+(e&&e.name)+')</span>'})});
+au.addEventListener('click',function(){if(tm){clearInterval(tm);tm=null;au.textContent='Prova automatica: carillon ogni 5 minuti';lg.textContent='Prova automatica fermata.';return}
+ tm=setInterval(function(){suona(5,function(ok,e){if(ok){n++;lg.innerHTML='<span class="ok">Suonato da solo '+n+' volte · ultima alle '+ora()+'</span>'}else lg.innerHTML='<span class="no">Bloccato da Safari alle '+ora()+' ('+(e&&e.name)+')</span>'})},300000);
+ au.textContent='Ferma la prova automatica';lg.textContent='Prova automatica attiva: il primo carillon alle '+new Date(Date.now()+300000).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})+'.'});
+a.addEventListener('error',function(){lg.innerHTML='<span class="no">Il file audio non si carica: controlla la rete</span>'});
 </script></body></html>
