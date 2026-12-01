@@ -48,6 +48,7 @@ var RITO = (function () {
       '<button class="btn pulse" id="rt-go">▶ Fai partire</button>' +
       '<button class="btn sec" id="rt-again" style="margin-top:22px">Ascolta di nuovo</button>' +
       '<button class="btn sec" id="rt-skip" style="margin-top:10px;font-size:15px;padding:12px;opacity:.75">Stasera saltiamo il rito</button>';
+    if (R.audio && !R._buf) R._buf = fetch(R.audio).then(function (r) { return r.arrayBuffer(); }).catch(function () { return null; });
     document.getElementById('rt-go').onclick = function () { gioca(R, onDone); };
     document.getElementById('rt-again').onclick = function () { var x = this; x.disabled = true; x.textContent = 'Il calendario ripete…'; if (window.CS) CS.api({ a: 'again', p: CS.chi() }).finally(function () { setTimeout(function () { x.disabled = false; x.textContent = 'Ascolta di nuovo'; }, 5000); }); };
     document.getElementById('rt-skip').onclick = function () { if (confirmSkip()) onDone(true); };
@@ -74,21 +75,30 @@ var RITO = (function () {
       if (R.tipo === 'canto') $('rt-ve').textContent = L[i].v === 1 ? 'Prima strofa' : 'Seconda strofa';
     }
     function finito() {
-      cancelAnimationFrame(raf); if (au) { au.pause(); }
+      cancelAnimationFrame(raf); if (au) { au.pause(); } try { if (src) src.stop(); } catch (e) {}
       ov.classList.add('rt-done');
       $('rt-pv').textContent = ' '; $('rt-ct').textContent = 'Bravissimi!'; $('rt-cf').textContent = 'Bravissimi!'; $('rt-cu').style.setProperty('--p', '100%');
       $('rt-nx').textContent = 'La stella vi ha sentiti.'; $('rt-ve').textContent = 'Fine del rito';
       $('rt-bar').innerHTML = '<button class="g" id="rt-ok">Fatto! Ascoltiamo l’indizio</button>';
-      $('rt-ok').onclick = function () { ov.remove(); onDone(false); };
+      $('rt-ok').onclick = function () { try { keep && keep.pause(); } catch (e) {} ov.remove(); onDone(false); };
     }
     $('rt-bar').innerHTML = '<button id="rt-stop">Ferma</button>';
-    $('rt-stop').onclick = function () { cancelAnimationFrame(raf); if (au) au.pause(); ov.remove(); };
+    $('rt-stop').onclick = function () { cancelAnimationFrame(raf); if (au) au.pause(); try { if (src) src.stop(); keep && keep.pause(); } catch (e) {} ov.remove(); };
+    var keep = null; try { keep = new Audio('/audio/veglia.mp3'); keep.loop = true; keep.playsInline = true; keep.play().catch(function () {}); } catch (e) {}
     var ac = null; try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { ac = new AC(); if (ac.state !== 'running') ac.resume(); } } catch (e) {}
-    if (R.tipo === 'canto') {
-      au = new Audio(R.audio); au.preload = 'auto'; au.playsInline = true; au.muted = true;
-      var unlock = au.play();
-      if (unlock && unlock.then) unlock.then(function () { au.pause(); au.currentTime = 0; au.muted = false; }).catch(function () { au.muted = false; });
+    var buf = null, src = null, t0 = 0, fin = false;
+    if (R.tipo === 'canto' && ac) {
+      (R._buf || fetch(R.audio).then(function (r) { return r.arrayBuffer(); })).then(function (ab) {
+        if (!ab) return; return new Promise(function (ok, ko) { ac.decodeAudioData(ab.slice(0), ok, ko); });
+      }).then(function (b) { buf = b || null; }).catch(function () { buf = null; });
     }
+    if (R.tipo === 'canto' && !ac) { au = new Audio(R.audio); au.preload = 'auto'; au.playsInline = true; }
+    var clock = function () { return src ? ac.currentTime - t0 : (au ? au.currentTime : 0); };
+    var parti = function () {
+      if (buf) { src = ac.createBufferSource(); src.buffer = buf; src.connect(ac.destination); src.onended = function () { fin = true; }; if (ac.state !== 'running') ac.resume(); t0 = ac.currentTime + .05; src.start(t0); return true; }
+      if (au) { au.play().catch(function () {}); return true; }
+      return false;
+    };
     intro(ov, ac, R, function () {
       if (!ov.isConnected) return;
       if (R.tipo !== 'canto') { startLeggi(); return; }
@@ -97,15 +107,18 @@ var RITO = (function () {
         if (!ov.isConnected) return;
         if (n > 0) { $('rt-ct').textContent = n + '…'; $('rt-cf').textContent = ''; tic(ac, n); n--; setTimeout(cd, 900); return; }
         $('rt-cu').classList.remove('rt-cd');
-        au.muted = false; au.currentTime = 0; au.play().catch(function () { $('rt-nx').textContent = 'Tocca «Ferma» e riprova.'; });
+        if (!buf && !au) { var w = 0; (function attesa() { if (buf || w > 40) { go(); } else { w++; $('rt-ct').textContent = '…'; setTimeout(attesa, 100); } })(); } else go();
+      })();
+      function go() {
+        if (!parti()) { $('rt-nx').textContent = 'Non riesco a far partire la musica: tocca «Ferma» e riprova.'; return; }
         (function loop() {
-          var t = au.currentTime;
-          if (t >= fine + 0.3 || au.ended) { finito(); return; }
+          var t = clock();
+          if (t >= fine + 0.3 || fin || (au && au.ended)) { finito(); return; }
           var i = -1; for (var k = 0; k < N; k++) if (t + ANT >= R.tempi[k]) i = k;
           if (i >= 0) { var a = R.tempi[i], b = i + 1 < N ? R.tempi[i + 1] : fine; show(i, Math.max(0, Math.min(1, (t - a) / (b - a)))); }
           raf = requestAnimationFrame(loop);
         })();
-      })();
+      }
     });
     function startLeggi() {
       /* lettura a turno: una riga alla volta, colori alternati, avanti con un tocco */
