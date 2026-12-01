@@ -5,6 +5,7 @@ var CS = (function () {
   var NOMI = { filippo: 'Filippo', flavia: 'Flavia', valentina: 'Valentina' };
   function chi() {
     var q = new URLSearchParams(location.search).get('chi');
+    if (q === 'nessuno') { try { localStorage.removeItem('calendario_chi'); } catch (e) {} return ''; }
     if (q && NOMI[q]) { try { localStorage.setItem('calendario_chi', q); } catch (e) {} return q; }
     try { return localStorage.getItem('calendario_chi') || ''; } catch (e) { return ''; }
   }
