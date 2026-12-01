@@ -22,11 +22,10 @@
     var v = r.view, n = r.n;
     if (n) setNum(n, n === 6 || n === 24);
     if (v === 'apri') {
-      stage.className = 'stage open';
-      setTimeout(function () {
-        out.innerHTML = '<h1>Aprite il cassetto ' + n + '</h1><p>Prendete la decorazione e appendetela a un pomello dell’albero.</p><button class="btn pulse" id="hang">Fatto, appesa!</button>';
-        document.getElementById('hang').onclick = appesa;
-      }, 1500);
+      stage.className = 'stage knock';
+      out.innerHTML = '<h1>Bussate per aprirmi!</h1><p>Toccate il cassetto qui sopra.</p><button class="btn pulse" id="knock">Toc toc!</button>';
+      var done = false, go = function () { if (done) return; done = true; bussa(n); };
+      document.getElementById('knock').onclick = go; stage.onclick = go;
     } else if (v === 'dorme' || v === 'presto') {
       stage.className = 'stage sleep';
       out.innerHTML = '<h1>Shhh… sto ancora dormendo</h1><p>' + (v === 'presto' ? 'Mi sveglio il 1° dicembre alle 21.30.' : 'Mi sveglio alle 21.30.') + '</p><p class="small" style="margin-bottom:0">Mancano</p><p id="cd" style="font:600 34px Fredoka,Nunito,sans-serif;color:var(--oro);margin:2px 0 6px"></p>' + casa();
@@ -66,6 +65,56 @@
       stage.className = 'stage sleep'; setNum('★');
       out.innerHTML = '<h1>Shhh…</h1><p>Questo segreto non si è ancora svegliato.</p>' + casa();
     }
+  }
+  function aperto(n) {
+    stage.className = 'stage open';
+    setTimeout(function () {
+      out.innerHTML = '<h1>Aprite il cassetto ' + n + '</h1><p>Prendete la decorazione e appendetela a un pomello dell’albero.</p><button class="btn pulse" id="hang">Fatto, appesa!</button>';
+      document.getElementById('hang').onclick = appesa;
+    }, 1500);
+  }
+  function hapticKit() {
+    var w = document.createElement('label'); w.className = 'hap';
+    var i = document.createElement('input'); i.type = 'checkbox'; i.setAttribute('switch', '');
+    w.appendChild(i); document.body.appendChild(w); return function () { try { w.click(); } catch (e) {} };
+  }
+  function suono(durMs) {
+    try {
+      var C = window.AudioContext || window.webkitAudioContext; if (!C) return function () {};
+      var ac = new C(); if (ac.state !== 'running') ac.resume();
+      var t = ac.currentTime, d = Math.max(.8, durMs / 1000), master = ac.createGain(); master.gain.setValueAtTime(0.0001, t);
+      master.gain.exponentialRampToValueAtTime(0.5, t + d * .9); master.gain.exponentialRampToValueAtTime(0.0001, t + d); master.connect(ac.destination);
+      var len = ac.sampleRate * 2, nb = ac.createBuffer(1, len, ac.sampleRate), ch = nb.getChannelData(0);
+      for (var k = 0; k < len; k++) ch[k] = Math.random() * 2 - 1;
+      var ns = ac.createBufferSource(); ns.buffer = nb; ns.loop = true;
+      var lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(120, t); lp.frequency.exponentialRampToValueAtTime(900, t + d);
+      var ng = ac.createGain(); ng.gain.value = .55; ns.connect(lp); lp.connect(ng); ng.connect(master); ns.start(t); ns.stop(t + d + .05);
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach(function (f, j) {
+        var o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f;
+        var s0 = t + d * (.25 + j * .14); g.gain.setValueAtTime(0.0001, t); g.gain.setValueAtTime(0.0001, s0);
+        g.gain.exponentialRampToValueAtTime(.12, s0 + .08); g.gain.exponentialRampToValueAtTime(.03, t + d);
+        var lfo = ac.createOscillator(), lg = ac.createGain(); lfo.frequency.value = 7 + j; lg.gain.value = .04; lfo.connect(lg); lg.connect(g.gain);
+        o.connect(g); g.connect(master); o.start(t); o.stop(t + d + .05); lfo.start(t); lfo.stop(t + d + .05);
+      });
+      return function () { try { master.gain.cancelScheduledValues(ac.currentTime); master.gain.setTargetAtTime(0.0001, ac.currentTime, .05); } catch (e) {} };
+    } catch (e) { return function () {}; }
+  }
+  function bussa(n) {
+    var t0 = Date.now(), at = t0 + 4000, tic = hapticKit(), stop = suono(3900), dr = document.getElementById('drawer'), fine = false;
+    tic();
+    stage.className = 'stage rumble';
+    out.innerHTML = '<h1>Toc toc…</h1><p>Il cassetto si sta aprendo!</p>';
+    CS.api({ a: 'bussa', p: who, dev: CS.dev() }).then(function (r) {
+      var t1 = Date.now(); if (r && r.ok && r.at && r.ora) { var off = r.ora - (t0 + t1) / 2; at = r.at - off; }
+    }).catch(function () {});
+    var gap = 520;
+    (function hap() { if (fine) return; tic(); gap = Math.max(110, gap * .8); setTimeout(hap, gap); })();
+    (function frame() {
+      var now = Date.now(), p = Math.min(1, (now - t0) / Math.max(1, at - t0));
+      dr.style.setProperty('--a', (1 + p * 7).toFixed(2));
+      if (now >= at) { fine = true; stop(); dr.style.removeProperty('--a'); aperto(n); return; }
+      requestAnimationFrame(frame);
+    })();
   }
   function appesa() {
     var b = document.getElementById('hang'); b.disabled = true; b.textContent = 'Ascoltate il calendario…';
