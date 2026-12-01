@@ -87,6 +87,7 @@ body{padding:calc(8px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area
     var e=document.getElementById('acd'),tk=function(){var ms=viaAt-Date.now();e.textContent=CS.countdown(viaAt);if(ms<=0&&!fast){fast=setInterval(load,3000);load()}};tk();acdT=setInterval(tk,1000);
   }
   function draw(r){
+    awake=!!r.via&&r.sera>=1&&r.sera<=24;
     if(r.sera<1||(r.sera===1&&!r.via)){last='';attesa(r.viaAt||T1);return}
     clearInterval(acdT);clearInterval(fast);fast=null;att.classList.remove('show');app.classList.add('ready');
     app.classList.toggle('asleep',!r.via);
@@ -109,6 +110,6 @@ body{padding:calc(8px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area
       else{last='';load()}})};
   }
   var gotOne=false;function load(){CS.api({a:'state',p:who}).then(function(r){if(r.ok){gotOne=true;draw(r)}}).catch(function(){if(!gotOne&&Date.now()<T1)attesa(T1)})}
-  load();setInterval(load,15000);document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
+  var awake=false;function loop(){load();setTimeout(loop,awake?4000:15000)}loop();document.addEventListener('visibilitychange',function(){if(!document.hidden)load()});
 })();
 </script></body></html>
