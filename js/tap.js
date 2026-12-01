@@ -67,6 +67,7 @@
     }
   }
   function aperto(n) {
+    curN = n;
     stage.className = 'stage open';
     setTimeout(function () {
       out.innerHTML = '<h1>Aprite il cassetto ' + n + '</h1><p>Prendete la decorazione e appendetela a un pomello dell’albero.</p><button class="btn pulse" id="hang">Fatto, appesa!</button>';
@@ -116,12 +117,23 @@
       requestAnimationFrame(frame);
     })();
   }
+  var curN = 0;
+  function indizioView(ind) {
+    out.innerHTML = '<h1>Ascoltate il calendario</h1>' + (ind ? '<div class="box"><b>L’indizio</b>' + H(ind) + '</div>' : '') +
+      '<p class="small">Quando trovate la busta, appoggiate il telefono sulla sua etichetta.</p><button class="btn sec" id="again">Ascolta di nuovo</button>' + casa();
+    document.getElementById('again').onclick = again;
+  }
+  function fineRito() {
+    out.innerHTML = '<h1>Ascoltate il calendario…</h1>';
+    CS.api({ a: 'rito', p: who, dev: CS.dev() }).then(function (r) { indizioView(r.indizio); })
+      .catch(function () { out.innerHTML = '<h1>Non riesco a sentirti</h1><button class="btn" id="rr">Riprova</button>'; document.getElementById('rr').onclick = fineRito; });
+  }
   function appesa() {
     var b = document.getElementById('hang'); b.disabled = true; b.textContent = 'Ascoltate il calendario…';
     CS.api({ a: 'hang', p: who, dev: CS.dev() }).then(function (r) {
-      out.innerHTML = '<h1>Ascoltate il calendario</h1>' + (r.indizio ? '<div class="box"><b>L’indizio</b>' + H(r.indizio) + '</div>' : '') +
-        '<p class="small">Quando trovate la busta, appoggiate il telefono sulla sua etichetta.</p><button class="btn sec" id="again">Ascolta di nuovo</button>' + casa();
-      document.getElementById('again').onclick = again;
+      if (r.rito) return indizioView(r.indizio);
+      stage.className = 'stage soft';
+      if (!(window.RITO && RITO.lancio(out, curN, fineRito, fineRito))) fineRito();
     }).catch(function () { b.disabled = false; b.textContent = 'Riprova: Fatto, appesa!'; });
   }
   function again() {
