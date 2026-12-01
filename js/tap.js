@@ -100,7 +100,7 @@
     } catch (e) { return function () {}; }
   }
   function bussa(n) {
-    var t0 = Date.now(), at = t0 + 4000, tic = hapticKit(), stop = suono(3900), dr = document.getElementById('drawer'), fine = false;
+    var t0 = Date.now(), at = t0 + 5000, tic = hapticKit(), stop = suono(4900), dr = document.getElementById('drawer'), fine = false;
     tic();
     stage.className = 'stage rumble';
     out.innerHTML = '<h1>Toc toc…</h1><p>Il cassetto si sta aprendo!</p>';
