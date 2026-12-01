@@ -25,7 +25,7 @@ var RITO = (function () {
       '.rt-cu .rt-f{position:absolute;inset:0;color:#ffe3a0;text-shadow:0 0 18px rgba(255,214,120,.55);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}' +
       '.rt-cu.c2{color:#ffe3a0}.rt-bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;padding:10px 4vw calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(6,13,34,.85) 40%)}' +
       '.rt-bar button{border:0;border-radius:999px;padding:12px 22px;font:700 16px Nunito,system-ui;background:#13275a;color:#e8ecf7;min-height:46px}.rt-bar .g{background:#E7B54A;color:#3d2a05;font:600 19px Fredoka,Nunito}' +
-      '.rt-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.rt-ov .rt-st{transition:filter 1s}.rt-dim .rt-st{filter:brightness(.45)}.rt-ly{transition:opacity .6s}.rt-hide .rt-ly{opacity:0}' +
+      '.rt-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.rt-ov .rt-st,.rt-ov .rt-bar{transition:opacity .9s}.rt-hide .rt-st,.rt-hide .rt-bar{opacity:0}' +
       '.rt-lit .rt-star{opacity:.9;transform:scale(1.6)}.rt-tt{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .7s}.rt-tt.on{opacity:1}' +
       '.rt-tt b{font:600 clamp(30px,6vw,72px) Fredoka,Nunito,sans-serif;color:#ffe3a0;text-shadow:0 0 30px rgba(255,214,120,.6);padding:0 6vw}.rt-tt span{margin-top:12px;font-size:clamp(16px,2.4vw,28px);color:#dfe6ff}' +
       '.rt-cd{color:#E7B54A!important;text-shadow:0 0 24px rgba(255,214,120,.6);font-size:clamp(56px,10vw,130px)!important}' +
@@ -57,7 +57,7 @@ var RITO = (function () {
 
   function gioca(R, onDone) {
     css();
-    var ov = document.createElement('div'); ov.className = 'rt-ov rt-dim rt-hide';
+    var ov = document.createElement('div'); ov.className = 'rt-ov rt-hide';
     ov.innerHTML = '<div class="rt-st"><div class="rt-pic"><img src="/img/albero.webp" alt="" onerror="this.src=\'/img/albero.jpg\'"><span class="rt-star"></span></div>' +
       '<section class="rt-ly" aria-live="polite"><div><p class="rt-ti">' + esc(R.titolo) + '</p><p class="rt-ve" id="rt-ve">' + ISTR[R.tipo] + '</p></div>' +
       '<div class="rt-ln rt-pv" id="rt-pv">&nbsp;</div><div class="rt-ln rt-cu" id="rt-cu"><span id="rt-ct"></span><span class="rt-f" id="rt-cf" aria-hidden="true"></span></div><div class="rt-ln rt-nx" id="rt-nx">&nbsp;</div></section></div>' +
@@ -72,6 +72,7 @@ var RITO = (function () {
     var tStart = performance.now(), audioOk = false;
     var p = au.play(); if (p && p.then) p.then(function () { audioOk = true; }).catch(function () { blocco(); }); else audioOk = true;
     function blocco() {
+      ov.classList.remove('rt-hide');
       $('rt-bar').innerHTML = '<button class="g" id="rt-un">▶ Tocca per far partire la musica</button><button id="rt-stop">Ferma</button>';
       $('rt-un').onclick = function () { au.currentTime = 0; tStart = performance.now(); au.play().then(function () { audioOk = true; barra(); }).catch(function () {}); };
       $('rt-stop').onclick = chiudi;
@@ -98,18 +99,34 @@ var RITO = (function () {
     /* scintille */
     var cv = $('rt-fx'), dpr = window.devicePixelRatio || 1, W = ov.clientWidth, H = ov.clientHeight, x = cv.getContext('2d');
     cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var sr = ov.querySelector('.rt-star').getBoundingClientRect(), tx = sr.left + sr.width / 2, ty = sr.top + sr.height / 2, P = [];
-    for (var k = 0; k < 90; k++) P.push({ x: Math.random() * W, y: H + Math.random() * H * .4, d: .6 + Math.random() * .5, r: 1 + Math.random() * 2.4 });
+    var cx = W / 2, cy = H / 2, R0 = Math.min(W, H), NOTE = [0.25, 0.58, 0.91, 1.24, 1.57, 1.9];
+    function stella(r, ang, al) {
+      x.save(); x.translate(cx, cy); x.rotate(ang); x.globalAlpha = al;
+      var g = x.createRadialGradient(0, 0, 0, 0, 0, r * 2.6); g.addColorStop(0, 'rgba(255,227,160,.55)'); g.addColorStop(1, 'rgba(255,227,160,0)');
+      x.fillStyle = g; x.beginPath(); x.arc(0, 0, r * 2.6, 0, 7); x.fill();
+      x.beginPath(); for (var j = 0; j < 10; j++) { var rr = j % 2 ? r * .45 : r, aa = -Math.PI / 2 + j * Math.PI / 5; x.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr); } x.closePath();
+      var g2 = x.createLinearGradient(-r, -r, r, r); g2.addColorStop(0, '#ffe7a8'); g2.addColorStop(.5, '#E7B54A'); g2.addColorStop(1, '#b07d1c');
+      x.fillStyle = g2; x.shadowColor = 'rgba(255,214,120,.9)'; x.shadowBlur = r * .6; x.fill(); x.restore();
+    }
     var fase = 0, leggiPronta = false;
     (function loop(now) {
       if (chiuso) return;
       var T = clock();
-      if (T < 2.6) {
-        var e = T / 2.6; x.clearRect(0, 0, W, H);
-        P.forEach(function (q) { var a = Math.min(1, e / q.d), ea = a * a * (3 - 2 * a); x.globalAlpha = a < 1 ? .9 : Math.max(0, 1 - (e - q.d) * 4); x.fillStyle = Math.random() < .25 ? '#fff6d8' : '#E7B54A'; x.beginPath(); x.arc(q.x + (tx - q.x) * ea + Math.sin(now / 300 + q.r * 9) * 18 * (1 - a), q.y + (ty - q.y) * ea, q.r, 0, 7); x.fill(); });
+      if (T < 3.4) {
+        x.clearRect(0, 0, W, H);
+        var gr = Math.min(1, T / 2.6), r = R0 * (.05 + .1 * gr * gr * (3 - 2 * gr)) * (1 + .06 * Math.sin(now / 120));
+        var alS = T < .4 ? T / .4 : T < 2.65 ? 1 : Math.max(0, 1 - (T - 2.65) / .4);
+        NOTE.forEach(function (tn, k) {
+          var age = T - tn; if (age < 0 || age > 1.3) return;
+          var rad = R0 * .08 + age * R0 * .55, al = Math.max(0, 1 - age / 1.3);
+          for (var j = 0; j < 22; j++) { var aa = j / 22 * Math.PI * 2 + k * .3; x.globalAlpha = al; x.fillStyle = j % 3 ? '#E7B54A' : '#fff6d8'; x.beginPath(); x.arc(cx + Math.cos(aa) * rad, cy + Math.sin(aa) * rad, 2 + 1.5 * (1 - age), 0, 7); x.fill(); }
+        });
+        if (alS > 0) stella(r, T * .7, alS);
+        if (T >= 2.65) { x.globalAlpha = Math.max(0, .85 * (1 - (T - 2.65) / .55)); x.fillStyle = '#ffe3a0'; x.fillRect(0, 0, W, H); }
+        x.globalAlpha = 1;
       } else if (fase === 0) { fase = 1; x.clearRect(0, 0, W, H); cv.style.display = 'none'; ov.classList.add('rt-lit'); }
-      if (T >= 2.85 && T < 4.6) $('rt-tt').classList.add('on'); else $('rt-tt').classList.remove('on');
-      if (T >= 5.0 && fase < 2) { fase = 2; ov.classList.remove('rt-dim', 'rt-hide'); }
+      if (T >= 2.8 && T < 4.6) $('rt-tt').classList.add('on'); else $('rt-tt').classList.remove('on');
+      if (T >= 5.0 && fase < 2) { fase = 2; ov.classList.remove('rt-hide'); }
       if (R.tipo !== 'canto') {
         if (T >= 5.0 && !leggiPronta) { leggiPronta = true; leggi(); return; }
         raf = requestAnimationFrame(loop); return;
