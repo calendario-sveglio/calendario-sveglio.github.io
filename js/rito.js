@@ -25,6 +25,10 @@ var RITO = (function () {
       '.rt-cu .rt-f{position:absolute;inset:0;color:#ffe3a0;text-shadow:0 0 18px rgba(255,214,120,.55);clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}' +
       '.rt-cu.c2{color:#ffe3a0}.rt-bar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;padding:10px 4vw calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(6,13,34,.85) 40%)}' +
       '.rt-bar button{border:0;border-radius:999px;padding:12px 22px;font:700 16px Nunito,system-ui;background:#13275a;color:#e8ecf7;min-height:46px}.rt-bar .g{background:#E7B54A;color:#3d2a05;font:600 19px Fredoka,Nunito}' +
+      '.rt-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}.rt-ov .rt-st{transition:filter 1s}.rt-dim .rt-st{filter:brightness(.45)}.rt-ly{transition:opacity .6s}.rt-hide .rt-ly{opacity:0}' +
+      '.rt-lit .rt-star{opacity:.9;transform:scale(1.6)}.rt-tt{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;opacity:0;transition:opacity .7s}.rt-tt.on{opacity:1}' +
+      '.rt-tt b{font:600 clamp(30px,6vw,72px) Fredoka,Nunito,sans-serif;color:#ffe3a0;text-shadow:0 0 30px rgba(255,214,120,.6);padding:0 6vw}.rt-tt span{margin-top:12px;font-size:clamp(16px,2.4vw,28px);color:#dfe6ff}' +
+      '.rt-cd{color:#E7B54A!important;text-shadow:0 0 24px rgba(255,214,120,.6);font-size:clamp(56px,10vw,130px)!important}' +
       '@media (orientation:portrait){.rt-st{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;padding:2vh 5vw 18vh;gap:1vh}.rt-pic{width:min(62vw,340px);margin:0 auto}.rt-ly{text-align:center}.rt-cu{font-size:clamp(26px,7.5vw,44px)}.rt-pv,.rt-nx{font-size:clamp(16px,4.6vw,24px)}}';
     document.head.appendChild(s);
   }
@@ -77,15 +81,21 @@ var RITO = (function () {
     }
     $('rt-bar').innerHTML = '<button id="rt-stop">Ferma</button>';
     $('rt-stop').onclick = function () { cancelAnimationFrame(raf); if (au) au.pause(); ov.remove(); };
+    var ac = null; try { var AC = window.AudioContext || window.webkitAudioContext; if (AC) { ac = new AC(); if (ac.state !== 'running') ac.resume(); } } catch (e) {}
     if (R.tipo === 'canto') {
-      au = new Audio(R.audio); au.preload = 'auto'; au.playsInline = true;
+      au = new Audio(R.audio); au.preload = 'auto'; au.playsInline = true; au.muted = true;
       var unlock = au.play();
-      if (unlock && unlock.then) unlock.then(function () { au.pause(); au.currentTime = 0; }).catch(function () {});
-      var n = 3; $('rt-ct').textContent = 'Pronti…'; $('rt-nx').textContent = L[0].t;
+      if (unlock && unlock.then) unlock.then(function () { au.pause(); au.currentTime = 0; au.muted = false; }).catch(function () { au.muted = false; });
+    }
+    intro(ov, ac, R, function () {
+      if (!ov.isConnected) return;
+      if (R.tipo !== 'canto') { startLeggi(); return; }
+      var n = 3; $('rt-nx').textContent = L[0].t; $('rt-pv').textContent = '\u00a0'; $('rt-cu').classList.add('rt-cd');
       (function cd() {
         if (!ov.isConnected) return;
-        if (n > 0) { $('rt-ct').textContent = n + '…'; $('rt-cf').textContent = ''; n--; setTimeout(cd, 800); return; }
-        au.currentTime = 0; au.play().catch(function () { $('rt-nx').textContent = 'Tocca «Ferma» e riprova.'; });
+        if (n > 0) { $('rt-ct').textContent = n + '…'; $('rt-cf').textContent = ''; tic(ac, n); n--; setTimeout(cd, 900); return; }
+        $('rt-cu').classList.remove('rt-cd');
+        au.muted = false; au.currentTime = 0; au.play().catch(function () { $('rt-nx').textContent = 'Tocca «Ferma» e riprova.'; });
         (function loop() {
           var t = au.currentTime;
           if (t >= fine + 0.3 || au.ended) { finito(); return; }
@@ -94,7 +104,8 @@ var RITO = (function () {
           raf = requestAnimationFrame(loop);
         })();
       })();
-    } else {
+    });
+    function startLeggi() {
       /* lettura a turno: una riga alla volta, colori alternati, avanti con un tocco */
       var i = 0;
       var paint = function () { show(i, 1); $('rt-cu').classList.toggle('c2', i % 2 === 1); $('rt-cf').textContent = ''; };
@@ -103,6 +114,51 @@ var RITO = (function () {
       $('rt-back').onclick = function () { if (i > 0) { i--; paint(); } };
       $('rt-next').onclick = function () { if (i < N - 1) { i++; paint(); } else finito(); };
     }
+  }
+
+  /* sigla del rito: scintille che salgono sulla punta dell'albero, carillon, poi titolo */
+  function intro(ov, ac, R, done) {
+    ov.classList.add('rt-dim', 'rt-hide');
+    var cv = document.createElement('canvas'); cv.className = 'rt-fx'; ov.appendChild(cv);
+    var tt = document.createElement('div'); tt.className = 'rt-tt'; tt.innerHTML = '<b>' + esc(R.titolo) + '</b><span>' + ISTR[R.tipo].replace('Stasera ', '').replace(/^./, function (c) { return c.toUpperCase(); }) + '</span>'; ov.appendChild(tt);
+    var dpr = window.devicePixelRatio || 1, W = ov.clientWidth, H = ov.clientHeight, x = cv.getContext('2d');
+    cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var st = ov.querySelector('.rt-star').getBoundingClientRect(), tx = st.left + st.width / 2, ty = st.top + st.height / 2, P = [], t0 = performance.now();
+    for (var k = 0; k < 90; k++) P.push({ x: Math.random() * W, y: H + Math.random() * H * .4, d: .6 + Math.random() * .5, r: 1 + Math.random() * 2.4 });
+    sigla(ac);
+    (function fr(now) {
+      if (!ov.isConnected) return;
+      var e = Math.min(1, (now - t0) / 2600); x.clearRect(0, 0, W, H);
+      P.forEach(function (p) {
+        var q = Math.min(1, e / p.d), ease = q * q * (3 - 2 * q), px = p.x + (tx - p.x) * ease + Math.sin(now / 300 + p.r * 9) * 18 * (1 - q), py = p.y + (ty - p.y) * ease;
+        x.globalAlpha = q < 1 ? .9 : Math.max(0, 1 - (e - p.d) * 4); x.fillStyle = Math.random() < .25 ? '#fff6d8' : '#E7B54A';
+        x.beginPath(); x.arc(px, py, p.r, 0, 7); x.fill();
+      });
+      if (e < 1) { requestAnimationFrame(fr); return; }
+      x.clearRect(0, 0, W, H); ov.classList.add('rt-lit');
+      setTimeout(function () { tt.classList.add('on'); }, 250);
+      setTimeout(function () { tt.classList.remove('on'); ov.classList.remove('rt-dim', 'rt-hide'); }, 2500);
+      setTimeout(function () { cv.remove(); tt.remove(); done(); }, 3100);
+    })(t0);
+  }
+  function sigla(ac) {
+    if (!ac) return;
+    try {
+      var t = ac.currentTime + .05, out = ac.createGain(); out.gain.value = .9; out.connect(ac.destination);
+      var len = ac.sampleRate * 3, nb = ac.createBuffer(1, len, ac.sampleRate), ch = nb.getChannelData(0);
+      for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
+      var ns = ac.createBufferSource(); ns.buffer = nb; var bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.2;
+      bp.frequency.setValueAtTime(300, t); bp.frequency.exponentialRampToValueAtTime(5000, t + 2.5);
+      var ng = ac.createGain(); ng.gain.setValueAtTime(.0001, t); ng.gain.exponentialRampToValueAtTime(.18, t + 2.2); ng.gain.exponentialRampToValueAtTime(.0001, t + 2.8);
+      ns.connect(bp); bp.connect(ng); ng.connect(out); ns.start(t); ns.stop(t + 3);
+      var bell = function (f, at, v, d) { [1, 2.76, 5.4].forEach(function (m, j) { var o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = f * m; g.gain.setValueAtTime(.0001, at); g.gain.linearRampToValueAtTime(v / (j + 1), at + .01); g.gain.exponentialRampToValueAtTime(.0001, at + d / (j + 1)); o.connect(g); g.connect(out); o.start(at); o.stop(at + d); }); };
+      [1046.5, 1318.5, 1568, 2093, 2637, 3136].forEach(function (f, k) { bell(f, t + .25 + k * .33, .12, 1.4); });
+      bell(1046.5, t + 2.65, .2, 3.2); bell(1568, t + 2.65, .14, 3.2); bell(2093, t + 2.65, .1, 3.2);
+    } catch (e) {}
+  }
+  function tic(ac, n) {
+    if (!ac) return;
+    try { var t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = n === 1 ? 1568 : 1046.5; g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.25, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .35); o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + .4); } catch (e) {}
   }
   return { lancio: lancio, ha: function (n) { return !!RITI[n]; } };
 })();
