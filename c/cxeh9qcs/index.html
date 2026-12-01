@@ -4,7 +4,7 @@ button{display:block;width:100%;max-width:420px;margin:14px auto;padding:18px;fo
 button.sec{background:#24376a;color:#e8ecf7}.ok{color:#7fd38a;font-weight:600}.no{color:#e58a8a;font-weight:600}
 #log{margin:16px auto 0;max-width:420px;text-align:left;font-size:14px;color:#a9b3cc}#log div{border-top:1px solid #24376a;padding:5px 0}
 small{color:#8a96b8;display:block;margin-top:18px}</style></head><body>
-<div id="st">Cervello del calendario</div><small style="margin:4px 0 0">versione 8</small>
+<div id="st">Cervello del calendario</div><small style="margin:4px 0 0">versione 9</small>
 <button id="go">Tocca per svegliare il cervello</button>
 <button id="test" class="sec" style="display:none">Prova le campanelle</button>
 <div id="info"></div><div id="log"></div>
@@ -35,10 +35,10 @@ small{color:#8a96b8;display:block;margin-top:18px}</style></head><body>
   function next(){if(busy||!coda.length){if(!busy)suona='';return}busy=true;var c=coda.shift();suona=c.audio||'';if(c.at){var w=c.at-off-Date.now();if(w>30){coda.unshift(c);c.at=0;log('attendo '+(w/1000).toFixed(1)+' s per '+c.audio);setTimeout(function(){busy=false;next()},w);return}if(w<-30)log('in ritardo di '+(-w/1000).toFixed(1)+' s');}var m=/^s(\d+)_sveglia$/.exec(c.audio||'');if(m&&!c.testo)c.testo='Buonasera, squadra! Sono sveglio. Appoggiate un telefono sul cassetto '+m[1]+'.';
     file(c.audio).then(function(){log('▶ '+(c.audio||'testo'))},function(){if(c.testo){log('🗣 '+c.testo.slice(0,60));return voce(c.testo)}log('– nessun audio per '+c.audio)})
       .then(function(){busy=false;setTimeout(next,400)})}
-  function veloce(){var h=new Date().getHours();return h>=16||h<1||(h>=6&&h<9)}
+  function veloce(){var h=new Date().getHours();return !(h>=1&&h<6)}
   function poll(){var q0=Date.now();CS.api({a:'brain',last:last<0?999999:last},10000).then(function(r){
       var q1=Date.now();lastOk=q1;if(r.ora)off=r.ora-(q0+q1)/2;sera=r.sera;
-      if(r.bussa&&r.bussa.id!==lastBz){var first=lastBz===null;lastBz=r.bussa.id;if(!first&&r.bussa.at-r.ora>-8000){coda.unshift({audio:'s'+r.bussa.n+'_apri',testo:'',at:r.bussa.at},{audio:'campanelle',testo:'',at:r.bussa.at});coda.sort(function(x,y){return (x.audio==='campanelle'?0:x.audio&&/_apri$/.test(x.audio)?1:2)-(y.audio==='campanelle'?0:y.audio&&/_apri$/.test(y.audio)?1:2)});log('toc toc! campanelle tra '+((r.bussa.at-r.ora)/1000).toFixed(1)+' s');next()}}
+      if(r.bussa&&r.bussa.id!==lastBz){var first=lastBz===null;lastBz=r.bussa.id;if(!first&&r.bussa.at-r.ora<-30000)log('toc toc troppo vecchio, ignorato');if(!first&&r.bussa.at-r.ora>-30000){coda.unshift({audio:'s'+r.bussa.n+'_apri',testo:'',at:r.bussa.at},{audio:'campanelle',testo:'',at:r.bussa.at});coda.sort(function(x,y){return (x.audio==='campanelle'?0:x.audio&&/_apri$/.test(x.audio)?1:2)-(y.audio==='campanelle'?0:y.audio&&/_apri$/.test(y.audio)?1:2)});log('toc toc! campanelle tra '+((r.bussa.at-r.ora)/1000).toFixed(1)+' s');next()}}
       else if(!r.bussa&&lastBz===null)lastBz=0;
       if(last<0){last=r.ultimo;log('collegato · ultimo comando '+last)}
       else (r.cmds||[]).forEach(function(c){if(c.id>last){last=c.id;var k=(c.audio||'')+'|'+(c.testo||''),t=Date.now();if((recent[k]&&t-recent[k]<12000)||(c.audio&&(c.audio===suona||coda.some(function(x){return x.audio===c.audio})))){log('doppione saltato: '+(c.audio||'testo'));return}recent[k]=t;coda.push(c)}});
