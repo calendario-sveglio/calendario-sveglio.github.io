@@ -29,8 +29,8 @@
       }, 1500);
     } else if (v === 'dorme' || v === 'presto') {
       stage.className = 'stage sleep';
-      out.innerHTML = '<h1>Shhh… sto ancora dormendo</h1><p>' + (v === 'presto' ? 'Mi sveglio il 1° dicembre alle 21.30.' : 'Mi sveglio alle 21.30.') + '</p><p class="small" id="cd"></p>' + casa();
-      var cd = document.getElementById('cd'); setInterval(function () { cd.textContent = 'Mancano ' + CS.countdown(r.viaAt); }, 1000);
+      out.innerHTML = '<h1>Shhh… sto ancora dormendo</h1><p>' + (v === 'presto' ? 'Mi sveglio il 1° dicembre alle 21.30.' : 'Mi sveglio alle 21.30.') + '</p><p class="small" style="margin-bottom:0">Mancano</p><p id="cd" style="font:600 34px Fredoka,Nunito,sans-serif;color:var(--oro);margin:2px 0 6px"></p>' + casa();
+      var cd = document.getElementById('cd'), tk = function () { cd.textContent = CS.countdown(r.viaAt); }; tk(); setInterval(tk, 1000);
     } else if (v === 'futuro') {
       stage.className = 'stage shake';
       out.innerHTML = '<h1>Non è ancora il mio momento</h1><p>Il cassetto ' + n + ' si apre il ' + n + ' dicembre.</p>' + casa();
