@@ -46,8 +46,10 @@ var RITO = (function () {
       '<p class="small">Organizzatevi tra voi: potreste, per esempio, fare a turno.</p>' +
       '<p style="font:600 24px Fredoka,Nunito,sans-serif;color:var(--oro);margin:18px 0 0">' + ISTR[R.tipo] + '</p>' +
       '<button class="btn pulse" id="rt-go">▶ Fai partire</button>' +
-      '<button class="btn sec" id="rt-skip" style="margin-top:22px;font-size:15px;padding:12px;opacity:.75">Stasera saltiamo il rito</button>';
+      '<button class="btn sec" id="rt-again" style="margin-top:22px">Ascolta di nuovo</button>' +
+      '<button class="btn sec" id="rt-skip" style="margin-top:10px;font-size:15px;padding:12px;opacity:.75">Stasera saltiamo il rito</button>';
     document.getElementById('rt-go').onclick = function () { gioca(R, onDone); };
+    document.getElementById('rt-again').onclick = function () { var x = this; x.disabled = true; x.textContent = 'Il calendario ripete…'; if (window.CS) CS.api({ a: 'again', p: CS.chi() }).finally(function () { setTimeout(function () { x.disabled = false; x.textContent = 'Ascolta di nuovo'; }, 5000); }); };
     document.getElementById('rt-skip').onclick = function () { if (confirmSkip()) onDone(true); };
     return true;
   }
