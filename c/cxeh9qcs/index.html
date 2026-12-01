@@ -4,7 +4,7 @@ button{display:block;width:100%;max-width:420px;margin:14px auto;padding:18px;fo
 button.sec{background:#24376a;color:#e8ecf7}.ok{color:#7fd38a;font-weight:600}.no{color:#e58a8a;font-weight:600}
 #log{margin:16px auto 0;max-width:420px;text-align:left;font-size:14px;color:#a9b3cc}#log div{border-top:1px solid #24376a;padding:5px 0}
 small{color:#8a96b8;display:block;margin-top:18px}</style></head><body>
-<div id="st">Cervello del calendario</div><small style="margin:4px 0 0">versione 3</small>
+<div id="st">Cervello del calendario</div><small style="margin:4px 0 0">versione 4</small>
 <button id="go">Tocca per svegliare il cervello</button>
 <button id="test" class="sec" style="display:none">Prova le campanelle</button>
 <div id="info"></div><div id="log"></div>
@@ -14,7 +14,7 @@ small{color:#8a96b8;display:block;margin-top:18px}</style></head><body>
 <script>
 (function(){
   var a=document.getElementById('a'),st=document.getElementById('st'),info=document.getElementById('info'),lg=document.getElementById('log');
-  var last=-1,coda=[],busy=false,alive=false,lastOk=0;
+  var recent={},last=-1,coda=[],busy=false,alive=false,lastOk=0;
   function ora(){return new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
   function log(t){var d=document.createElement('div');d.textContent=ora()+' · '+t;lg.insertBefore(d,lg.firstChild);while(lg.children.length>12)lg.removeChild(lg.lastChild)}
   function voce(t){return new Promise(function(res){if(!t||!window.speechSynthesis)return res();var u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=.95;
@@ -37,7 +37,7 @@ small{color:#8a96b8;display:block;margin-top:18px}</style></head><body>
   function poll(){CS.api({a:'brain',last:last<0?999999:last},10000).then(function(r){
       lastOk=Date.now();
       if(last<0){last=r.ultimo;log('collegato · ultimo comando '+last)}
-      else (r.cmds||[]).forEach(function(c){if(c.id>last){last=c.id;coda.push(c)}});
+      else (r.cmds||[]).forEach(function(c){if(c.id>last){last=c.id;var k=(c.audio||'')+'|'+(c.testo||''),t=Date.now();if(recent[k]&&t-recent[k]<12000){log('doppione saltato: '+(c.audio||'testo'));return}recent[k]=t;coda.push(c)}});
       next();info.innerHTML='<span class="ok">Collegato</span> · sera '+r.sera+' · '+ora();
     }).catch(function(){info.innerHTML='<span class="no">Non raggiungo il motore</span> · '+ora()})
     .finally(function(){setTimeout(poll,veloce()?2500:10000)})}
