@@ -120,7 +120,7 @@
   var curN = 0;
   function indizioView(ind) {
     out.innerHTML = '<h1>Ascoltate il calendario</h1>' + (ind ? '<div class="box"><b>L’indizio</b>' + H(ind) + '</div>' : '') +
-      '<p class="small">Quando trovate la busta, appoggiate il telefono sulla sua etichetta.</p><button class="btn sec" id="again">Ascolta di nuovo</button>' + casa();
+      '<p class="small">Quando trovate la busta, non apritela: portatela vicino al calendario e appoggiate il telefono sulla sua etichetta. Potrei avere ancora qualcosa da dirvi.</p><button class="btn sec" id="again">Ascolta di nuovo</button>' + casa();
     document.getElementById('again').onclick = again;
   }
   function fineRito() {
