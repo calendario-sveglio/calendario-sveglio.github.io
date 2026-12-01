@@ -4,13 +4,13 @@ button{display:block;width:100%;max-width:420px;margin:14px auto;padding:18px;fo
 button.sec{background:#24376a;color:#e8ecf7}.ok{color:#7fd38a;font-weight:600}.no{color:#e58a8a;font-weight:600}
 #log{margin:16px auto 0;max-width:420px;text-align:left;font-size:14px;color:#a9b3cc}#log div{border-top:1px solid #24376a;padding:5px 0}
 small{color:#8a96b8;display:block;margin-top:18px}</style></head><body>
-<div id="st">Cervello del calendario</div>
+<div id="st">Cervello del calendario</div><small style="margin:4px 0 0">versione 3</small>
 <button id="go">Tocca per svegliare il cervello</button>
 <button id="test" class="sec" style="display:none">Prova le campanelle</button>
 <div id="info"></div><div id="log"></div>
 <small>Tienimi sempre aperto, in carica, con il blocco automatico su «Mai». Non ricaricare la pagina durante la serata.</small>
 <audio id="a" preload="auto" playsinline></audio>
-<script src="/js/cs.js?v=1"></script>
+<script src="/js/cs.js?v=3"></script>
 <script>
 (function(){
   var a=document.getElementById('a'),st=document.getElementById('st'),info=document.getElementById('info'),lg=document.getElementById('log');
@@ -19,21 +19,30 @@ small{color:#8a96b8;display:block;margin-top:18px}</style></head><body>
   function log(t){var d=document.createElement('div');d.textContent=ora()+' · '+t;lg.insertBefore(d,lg.firstChild);while(lg.children.length>12)lg.removeChild(lg.lastChild)}
   function voce(t){return new Promise(function(res){if(!t||!window.speechSynthesis)return res();var u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=.95;
     var v=speechSynthesis.getVoices().filter(function(x){return /^it/i.test(x.lang)})[0];if(v)u.voice=v;u.onend=u.onerror=function(){res()};speechSynthesis.speak(u);setTimeout(res,30000)})}
-  function file(id){return new Promise(function(res,rej){if(!id)return rej();var done=false;
-    a.onended=function(){if(!done){done=true;res()}};a.onerror=function(){if(!done){done=true;rej()}};
-    a.src='/audio/v/'+id+'.mp3';a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(){if(!done){done=true;rej()}});setTimeout(function(){if(!done){done=true;res()}},90000)})}
+  var AC=null,BUF={},keep=null;
+  function acInit(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume();
+    if(!keep){keep=AC.createOscillator();var g=AC.createGain();g.gain.value=0.0001;keep.connect(g).connect(AC.destination);keep.start()}}catch(e){log('WebAudio non disponibile')}}
+  function wa(id){return new Promise(function(res,rej){if(!AC)return rej('no-ac');
+    var go=function(b){var s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);s.onended=function(){res()};s.start();setTimeout(res,(b.duration+2)*1000)};
+    var run=function(){if(BUF[id])return go(BUF[id]);fetch('/audio/v/'+id+'.mp3',{cache:'no-store'}).then(function(r){if(!r.ok)throw 'http'+r.status;return r.arrayBuffer()}).then(function(ab){return new Promise(function(ok,ko){AC.decodeAudioData(ab,ok,ko)})}).then(function(b){BUF[id]=b;go(b)}).catch(function(e){rej(String(e))})};
+    if(AC.state!=='running'){AC.resume().then(run,function(){rej('ac-'+AC.state)})}else run()})}
+  function el(id){return new Promise(function(res,rej){var done=false;
+    a.onended=function(){if(!done){done=true;res()}};a.onerror=function(){if(!done){done=true;rej('err')}};
+    a.src='/audio/v/'+id+'.mp3';a.currentTime=0;var p=a.play();if(p&&p.catch)p.catch(function(e){if(!done){done=true;rej(e&&e.name||'play')}});setTimeout(function(){if(!done){done=true;res()}},90000)})}
+  function file(id){if(!id)return Promise.reject('');return wa(id).catch(function(e){log('WebAudio no ('+e+'), provo il lettore');return el(id)}).catch(function(e){log('lettore no ('+e+')');throw e})}
   function next(){if(busy||!coda.length)return;busy=true;var c=coda.shift();var m=/^s(\d+)_sveglia$/.exec(c.audio||'');if(m&&!c.testo)c.testo='Buonasera, squadra! Sono sveglio. Appoggiate un telefono sul cassetto '+m[1]+'.';
     file(c.audio).then(function(){log('▶ '+(c.audio||'testo'))},function(){if(c.testo){log('🗣 '+c.testo.slice(0,60));return voce(c.testo)}log('– nessun audio per '+c.audio)})
       .then(function(){busy=false;setTimeout(next,400)})}
-  function veloce(){var h=new Date().getHours();return h>=20||h<1||(h>=6&&h<9)}
+  function veloce(){var h=new Date().getHours();return h>=16||h<1||(h>=6&&h<9)}
   function poll(){CS.api({a:'brain',last:last<0?999999:last},10000).then(function(r){
       lastOk=Date.now();
       if(last<0){last=r.ultimo;log('collegato · ultimo comando '+last)}
       else (r.cmds||[]).forEach(function(c){if(c.id>last){last=c.id;coda.push(c)}});
       next();info.innerHTML='<span class="ok">Collegato</span> · sera '+r.sera+' · '+ora();
     }).catch(function(){info.innerHTML='<span class="no">Non raggiungo il motore</span> · '+ora()})
-    .finally(function(){setTimeout(poll,veloce()?2500:30000)})}
+    .finally(function(){setTimeout(poll,veloce()?2500:10000)})}
   document.getElementById('go').onclick=function(){
+    acInit();
     a.src='/audio/v/campanelle.mp3';var p=a.play();
     try{var u=new SpeechSynthesisUtterance(' ');speechSynthesis.speak(u)}catch(e){}
     (p&&p.then?p:Promise.resolve()).then(function(){
