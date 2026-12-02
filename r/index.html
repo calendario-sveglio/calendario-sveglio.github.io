@@ -16,6 +16,7 @@ input{width:100%;box-sizing:border-box;font:16px Nunito;padding:12px;border-radi
   function go(cmd,extra){var q={a:'regia',key:key};if(cmd)q.cmd=cmd;for(var k in extra||{})q[k]=extra[k];
     CS.api(q).then(function(r){if(!r.ok)return login('Chiave sbagliata');draw(r)}).catch(function(){app.insertAdjacentHTML('afterbegin','<p class="no">Motore non raggiungibile</p>')})}
   function draw(r){var viv=r.cervello&&Date.now()-r.cervello<75000;
+    var keepF=(document.getElementById('f')||{}).value||'',keepT=(document.getElementById('t')||{}).value||'';
     app.innerHTML='<div class="box"><b>Stasera</b>Sera '+r.sera+' · '+(r.via?'<span class="ok">sveglio</span>':'dorme')+'<br>Cassetto aperto: '+(r.flags.aperto?'sì':'no')+' · appesa: '+(r.flags.appesa?'sì':'no')+' · busta trovata: '+(r.flags.trovato?'sì':'no')+
       '<br>Cervello: '+(viv?'<span class="ok">vivo</span>':'<span class="no">non risponde</span>')+' ('+ago(r.cervello)+')'+
       '<br>Tessere: Filippo '+(r.tessere.filippo?'✓':'–')+' · Flavia '+(r.tessere.flavia?'✓':'–')+' · Valentina '+(r.tessere.valentina?'✓':'–')+
@@ -26,9 +27,10 @@ input{width:100%;box-sizing:border-box;font:16px Nunito;padding:12px;border-radi
       '<div class="box"><b>Ultimi tocchi</b><table>'+r.registro.map(function(x){return '<tr><td>'+hm(x[0])+'</td><td>'+H(x[2])+' '+H(x[3])+'</td><td>'+H(x[4])+'</td><td>'+H(x[5])+'</td></tr>'}).join('')+'</table></div>';
     app.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){if(b.dataset.c==='azzera'||b.dataset.c==='azzera_tessere'){if(!window.confirm||true){}}go(b.dataset.c)}});
     document.getElementById('say').onclick=function(){var t=document.getElementById('t').value.trim();if(t)go('suona',{testo:t})};
-    document.getElementById('fset').onclick=function(){var v=document.getElementById('f').value;if(v)go('finta',{v:new Date(v).toISOString()})};
-    document.getElementById('fclr').onclick=function(){go('finta',{v:''})};
+    document.getElementById('fset').onclick=function(){var v=document.getElementById('f').value;if(v){document.getElementById('f').value='';go('finta',{v:new Date(v).toISOString()})}};
+    document.getElementById('fclr').onclick=function(){document.getElementById('f').value='';go('finta',{v:''})};
+    if(keepF)document.getElementById('f').value=keepF;if(keepT)document.getElementById('t').value=keepT;
   }
-  if(key)go();else login();setInterval(function(){if(key&&!document.querySelector('input:focus'))go()},10000);
+  if(key)go();else login();setInterval(function(){var f=document.getElementById('f'),t=document.getElementById('t');if(key&&!document.querySelector('input:focus')&&!(f&&f.value)&&!(t&&t.value))go()},10000);
 })();
 </script></body></html>
