@@ -6,7 +6,24 @@ var RITO = (function () {
     righe: S1.map(function (t) { return { t: t, v: 1 }; }).concat(S2.map(function (t) { return { t: t, v: 2 }; })),
     tempi: [0.38, 4.26, 8.38, 12.16, 17.13, 20.77, 24.93, 29.28, 34.42, 38.45, 42.17, 47.09, 50.72, 55.79, 60.59, 64.32, 68.19, 73.14, 76.75, 81.26, 85.27, 90.14, 94.41, 98.19, 103.02, 106.7],
     fine: 111.23, strofe: 2 };
-  var RITI = { 1: TUSCENDI };
+  var ELFO = { tipo: 'leggi', titolo: 'L’elfo che guardava dall’alto', strofe: 2, righe: [
+    'In cima a un albero di legno, tra i pomelli rossi, viveva un elfo piccolo piccolo.',
+    'Aveva una scala tutta sua, e passava le giornate a salire e scendere.',
+    'Gli altri elfi lo prendevano in giro: «Perché non stai mai con i piedi per terra?»',
+    'Lui sorrideva e rispondeva: «Da quassù si vedono cose che da laggiù non si vedono.»',
+    'Vedeva il gatto del vicino che dormiva sul davanzale, arrotolato come una ciambella.',
+    'Vedeva la prima stella della sera, prima di tutti.',
+    'E vedeva le cose piccole: una briciola, un bottone perso, un foglietto caduto dietro il divano.',
+    'Una notte d’inverno il calendario si svegliò, e chiese aiuto proprio a lui.',
+    '«Ho bisogno di qualcuno che guardi bene», disse. «Qualcuno che non si accontenti della prima occhiata.»',
+    'L’elfo salì sull’ultimo gradino, si sistemò il berretto e guardò giù, nella stanza.',
+    'E vide due bambini, con gli occhi curiosi, svegli, pieni di domande.',
+    '«Eccoli», sussurrò l’elfo. «Sono loro la squadra giusta.»',
+    'Da quella sera l’elfo li guarda dall’alto, e ogni tanto lascia per loro qualcosa da scoprire.',
+    'Ma attenzione: le sue sorprese si trovano solo guardando bene, fino all’ultimo dettaglio.',
+    'E l’elfo? Ha un solo desiderio: che qualcuno, finalmente, gli regali un nome.'
+  ].map(function (t) { return { t: t, v: 1 }; }) };
+  var RITI = { 1: TUSCENDI, 2: ELFO };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {

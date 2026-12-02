@@ -39,7 +39,7 @@
       out.innerHTML = '<h1>' + H(r.carta || ('Cassetto ' + n)) + '</h1>' + (img ? '<img class="card" src="' + img + '" alt="">' : '') + '<p class="small">Un ricordo del ' + n + ' dicembre.</p>' + casa();
     } else if (v === 'busta_presto') {
       stage.className = 'stage sleep'; setNum('✉');
-      out.innerHTML = '<h1>Questa busta non è ancora per voi</h1><p>Rimettetela dov’era e non ditelo a nessuno.</p>' + casa();
+      out.innerHTML = '<h1>Non è ancora il momento</h1><p>Rimettetelo dov’era e non ditelo a nessuno.</p>' + casa();
     } else if (v === 'trovato') {
       stage.className = 'stage open'; setNum('✉');
       setTimeout(function () {
@@ -120,7 +120,7 @@
   var curN = 0;
   function indizioView(ind) {
     out.innerHTML = '<h1>Ascoltate il calendario</h1>' + (ind ? '<div class="box"><b>L’indizio</b>' + H(ind) + '</div>' : '') +
-      '<p class="small">Quando trovate la busta, non apritela: portatela vicino al calendario e appoggiate il telefono sulla sua etichetta. Potrei avere ancora qualcosa da dirvi.</p><button class="btn sec" id="again">Ascolta di nuovo</button>' + casa();
+      '<p class="small">Seguite l’indizio. Quando trovate qualcosa con la mia etichetta, portatelo vicino al calendario e appoggiate il telefono sopra. Potrei avere ancora qualcosa da dirvi.</p><button class="btn sec" id="again">Ascolta di nuovo</button>' + casa();
     document.getElementById('again').onclick = again;
   }
   function fineRito() {
