@@ -91,7 +91,7 @@ body{padding:calc(8px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area
     if(r.sera<1||(r.sera===1&&!r.via)){last='';attesa(r.viaAt||T1);return}
     clearInterval(acdT);clearInterval(fast);fast=null;att.classList.remove('show');app.classList.add('ready');
     app.classList.toggle('asleep',!r.via);
-    document.querySelectorAll('.dr').forEach(function(c){var n=+c.dataset.n;c.classList.toggle('past',r.aperti.indexOf(n)>=0&&n!==r.sera);c.classList.toggle('today',n===r.sera&&r.via&&!r.trovato)});
+    document.querySelectorAll('.dr').forEach(function(c){var n=+c.dataset.n;c.classList.toggle('past',r.aperti.indexOf(n)>=0&&(n!==r.sera||r.trovato));c.classList.toggle('today',n===r.sera&&r.via&&!r.trovato)});
     var key=JSON.stringify([r.sera,r.via,r.aperto,r.appesa,r.rito,r.trovato]);if(key===last)return;last=key;clearInterval(cdT);
     var n=r.sera,html='';
     if(n<1||!r.via){html='<p class="small">Il calendario dorme. Si sveglia alle 21.30</p><strong id="cd"></strong>';}
