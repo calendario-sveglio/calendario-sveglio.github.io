@@ -23,7 +23,22 @@ var RITO = (function () {
     'Ma attenzione: le sue sorprese si trovano solo guardando bene, fino all’ultimo dettaglio.',
     'E l’elfo? Ha un solo desiderio: che qualcuno, finalmente, gli regali un nome.'
   ].map(function (t) { return { t: t, v: 1 }; }) };
-  var RITI = { 1: TUSCENDI, 2: ELFO };
+  var LUCINA = { tipo: 'leggi', titolo: 'La lucina che vedeva l’invisibile', strofe: 2, righe: [
+    'In una casa piena di lampade grandi viveva una lucina piccola piccola.',
+    'Era così piccola che di giorno nessuno si accorgeva di lei.',
+    'Le lampade grandi brillavano forte e dicevano: «Noi sì che siamo importanti!»',
+    'La lucina non rispondeva. Aspettava.',
+    'Una sera di dicembre, all’improvviso, in tutta la casa andò via la corrente.',
+    'Le lampade grandi si spensero tutte insieme, e il buio riempì le stanze.',
+    'Nel silenzio qualcuno sussurrò: «E adesso? Non si vede più niente…»',
+    'Fu allora che la lucina piccola fece la sua parte: si accese.',
+    'Era solo un puntino, ma nel buio si vedeva benissimo.',
+    'Illuminò un foglio bianco sul tavolo, e sul foglio comparvero parole che prima non c’erano.',
+    'Perché certe cose non si vedono con la luce forte: serve la luce giusta.',
+    'Da quella sera, in quella casa, nessuno disse più che le cose piccole non contano.',
+    'E quando torna il buio, tutti cercano lei: la lucina che vede l’invisibile.'
+  ].map(function (t) { return { t: t, v: 1 }; }) };
+  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {
