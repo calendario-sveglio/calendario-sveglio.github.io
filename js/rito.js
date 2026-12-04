@@ -38,7 +38,22 @@ var RITO = (function () {
     'Da quella sera, in quella casa, nessuno disse più che le cose piccole non contano.',
     'E quando torna il buio, tutti cercano lei: la lucina che vede l’invisibile.'
   ].map(function (t) { return { t: t, v: 1 }; }) };
-  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA };
+  var LUCCIOLE = { tipo: 'leggi', titolo: 'Il sentiero delle lucciole', strofe: 2, righe: [
+    'Nel bosco, quando calava la notte, i piccoli animali avevano paura di perdersi.',
+    'Il sentiero era lungo, pieno di curve, e al buio sembrava sparire.',
+    'Una sera una lucciola ebbe un’idea: «Mettiamoci in fila, una dopo l’altra».',
+    'La prima si fermò all’inizio del sentiero, e si accese.',
+    'La seconda si fermò un po’ più avanti, proprio dove la strada girava.',
+    'E così la terza, la quarta, la quinta: ognuna al suo posto, nell’ordine giusto.',
+    'Da lontano sembravano soltanto puntini sparsi.',
+    'Ma chi le seguiva una alla volta, senza saltarne nessuna, trovava sempre la strada di casa.',
+    'Un giorno un leprotto impaziente provò a correre dritto verso l’ultima luce.',
+    'Inciampò nei rovi, girò in tondo, e alla fine dovette tornare indietro dalla prima.',
+    '«Ho capito», disse ridendo. «Al buio non conta correre: conta l’ordine.»',
+    'Da allora, ogni sera, le lucciole si accendono una dopo l’altra.',
+    'E nel bosco nessuno si perde più.'
+  ].map(function (t) { return { t: t, v: 1 }; }) };
+  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {
