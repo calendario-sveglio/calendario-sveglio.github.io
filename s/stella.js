@@ -8,6 +8,7 @@
     out.innerHTML = '<div class="star" style="animation:none;opacity:.35">✦</div><h1>Non è ancora il momento</h1><p>Questa stella si accende più tardi.</p>';
     return;
   }
+  var TEL = { H: 'Hotel', C: 'Como', I: 'Imola', O: 'Otranto' }, nome = S.l + ' come ' + (TEL[S.l] || S.l);
   var h = '<div class="star">✦</div><div class="cnt">Stella ' + S.n + ' di 5</div>' +
     '<h1>Stella trovata!</h1>' +
     '<p class="small" style="margin:0">La lettera di questa stella è</p><div class="let">' + S.l + '</div>' +
