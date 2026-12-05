@@ -53,7 +53,21 @@ var RITO = (function () {
     'Da allora, ogni sera, le lucciole si accendono una dopo l’altra.',
     'E nel bosco nessuno si perde più.'
   ].map(function (t) { return { t: t, v: 1 }; }) };
-  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE };
+  var PUNTI = { tipo: 'leggi', titolo: 'Due punti di vista', strofe: 2, righe: [
+    'Dal cielo una stella guarda giù in strada,',
+    'dal marciapiede un bimbo la guarda lassù.',
+    'Lei pensa: «Che piccola, quella contrada!»',
+    'Lui pensa: «Che grande, quel mondo blu!»',
+    'La formica crede che l’erba sia un bosco,',
+    'la rondine vede un tappeto, laggiù.',
+    'Cambiate di posto: anche ciò che conosco',
+    'mi sembra diverso, e lo capisco di più.',
+    'Chi resta alla base, chi va per le scale,',
+    'chi scrive le lettere, chi cerca le stelle:',
+    'da soli nessuno arriva al finale,',
+    'insieme si accendono, come sorelle.'
+  ].map(function (t) { return { t: t, v: 1 }; }) };
+  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: PUNTI };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {
