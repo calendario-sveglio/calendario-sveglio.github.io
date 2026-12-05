@@ -1,0 +1,8 @@
+.star{font-size:92px;line-height:1;color:var(--oro);text-shadow:0 0 30px rgba(231,181,74,.8),0 0 70px rgba(231,181,74,.4);animation:tw 2.4s ease-in-out infinite;margin:8px 0 2px}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.12) rotate(8deg)}}
+.cnt{font:600 15px Nunito,system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--blu)}
+.let{display:inline-block;font:600 84px Fredoka,Nunito,sans-serif;color:#fff;background:rgba(231,181,74,.14);border:3px solid var(--oro);border-radius:22px;width:120px;height:120px;line-height:120px;margin:6px 0 4px;box-shadow:0 0 40px rgba(231,181,74,.35)}
+.radio{font-size:17px;color:var(--crema);margin:12px 0}
+.radio b{color:var(--oro)}
+.riddle{font-size:21px;line-height:1.45;color:#fff;font-style:italic}
+@media (prefers-reduced-motion:reduce){.star{animation:none}}
