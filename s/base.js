@@ -22,7 +22,11 @@
   try { st = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
   if (/[?&]reset=1/.test(q)) { st = 0; salva(); }
   function salva() { try { localStorage.setItem(KEY, String(st)); } catch (e) {} }
-  function suona(n) {
+  var LUCI = 'https://script.google.com/macros/s/AKfycbz1miY9I99etPtwDBb3Lllc3_z4O6n8fuZlp5qjT6iWL9MWs9VLR5CdBmaAmmR3p2RKiA/exec';
+  function suona(n) { // la voce di Zenzero esce dal calendario
+    try { fetch(LUCI + '?k=lucciola24&fase=voce&a=s5_b' + n + '&_=' + Date.now(), { mode: 'no-cors', credentials: 'omit' }).catch(function () {}); } catch (e) {}
+  }
+  function quiTel(n) { // riserva: la voce sul telefono
     try { if (au) au.pause(); au = new Audio('/audio/s/b' + n + '.mp3?v=1'); au.playsInline = true; au.play().catch(function () {}); } catch (e) {}
   }
   function slots() {
@@ -32,7 +36,9 @@
   }
   function ascolta(n, testo) {
     return '<div class="box"><b>Zenzero dice</b><p class="riddle">«' + testo + '»</p></div>' +
-      '<button class="btn sec" id="rip">🔁 Ripeti</button>';
+      '<p class="small">Ascoltate il calendario, poi passate l’indizio all’esploratore via radio.</p>' +
+      '<button class="btn sec" id="rip">🔁 Ripeti</button>' +
+      '<p class="small" style="margin-top:14px"><a href="#" id="qui" style="color:var(--blu)">Il calendario non parla? Ascolta qui</a></p>';
   }
   function draw(msg, appena) {
     var h = '<div class="cnt">Stazione radio · Base</div><h1>Caccia alle stelle</h1>' + slots();
@@ -51,6 +57,7 @@
     out.innerHTML = h;
     var inp = document.getElementById('in'), ok = document.getElementById('ok'), rip = document.getElementById('rip');
     if (rip) rip.onclick = function () { suona(appena || (st >= 6 ? 6 : st)); };
+    var qui = document.getElementById('qui'); if (qui) qui.onclick = function (e) { e.preventDefault(); quiTel(appena || (st >= 6 ? 6 : st)); };
     if (ok) ok.onclick = function () {
       var v = (inp.value || '').trim().toUpperCase();
       if (!v) { inp.focus(); return; }
