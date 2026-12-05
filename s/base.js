@@ -17,7 +17,7 @@
     'Adesso avete tutte e cinque le lettere. Mettetele in ordine e scrivete la parola.'
   ];
   var FINE = 'Ora pensateci bene: quanti sono? Quel numero è il piano dove vi aspetta l’ultima cosa. Ditelo all’esploratore.';
-  var KEY = 'stazione5p3' + (prova ? '_prova' : '');
+  var KEY = 'stazione5p4' + (prova ? '_prova' : '');
   var st = 0, au = null;
   try { st = parseInt(localStorage.getItem(KEY) || '0', 10) || 0; } catch (e) {}
   if (/[?&]reset=1/.test(q)) { st = 0; salva(); }
