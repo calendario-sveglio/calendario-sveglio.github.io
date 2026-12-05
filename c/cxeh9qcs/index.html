@@ -4,7 +4,7 @@ button{display:block;width:100%;max-width:420px;margin:14px auto;padding:18px;fo
 button.sec{background:#24376a;color:#e8ecf7}.ok{color:#7fd38a;font-weight:600}.no{color:#e58a8a;font-weight:600}
 #log{margin:16px auto 0;max-width:420px;text-align:left;font-size:14px;color:#a9b3cc}#log div{border-top:1px solid #24376a;padding:5px 0}
 small{color:#8a96b8;display:block;margin-top:18px}</style></head><body>
-<div id="st">Cervello del calendario</div><small style="margin:4px 0 0">versione 11</small>
+<div id="st">Cervello del calendario</div><small style="margin:4px 0 0">versione 12</small>
 <button id="go">Tocca per svegliare il cervello</button>
 <button id="test" class="sec" style="display:none">Prova le campanelle</button>
 <div id="info"></div><div id="log"></div>
@@ -38,7 +38,7 @@ small{color:#8a96b8;display:block;margin-top:18px}</style></head><body>
   setInterval(scalda,240000);setTimeout(scalda,5000);
   var suona='';
   function next(){if(busy||!coda.length){if(!busy)suona='';return}busy=true;var c=coda.shift();suona=c.audio||'';if(c.at){var w=c.at-off-Date.now();if(w>30){coda.unshift(c);c.at=0;log('attendo '+(w/1000).toFixed(1)+' s per '+c.audio);setTimeout(function(){busy=false;next()},w);return}if(w<-30)log('in ritardo di '+(-w/1000).toFixed(1)+' s');}var acceso=!/_apri$/.test(c.audio||'')&&luci(c.audio);var m=/^s(\d+)_sveglia$/.exec(c.audio||'');if(m&&!c.testo)c.testo='Buonasera, squadra! Sono sveglio. Appoggiate un telefono sul cassetto '+m[1]+'.';
-    new Promise(function(ok){setTimeout(ok,acceso?2500:0)}).then(function(){return file(c.audio)}).then(function(){log('▶ '+(c.audio||'testo'))},function(){if(c.testo){log('🗣 '+c.testo.slice(0,60));return voce(c.testo)}log('– nessun audio per '+c.audio)})
+    new Promise(function(ok){setTimeout(ok,!acceso?0:(/_sveglia$/.test(c.audio||'')?6000:4000))}).then(function(){return file(c.audio)}).then(function(){log('▶ '+(c.audio||'testo'))},function(){if(c.testo){log('🗣 '+c.testo.slice(0,60));return voce(c.testo)}log('– nessun audio per '+c.audio)})
       .then(function(){busy=false;setTimeout(next,400)})}
   function veloce(){var h=new Date().getHours();return !(h>=1&&h<6)}
   function poll(){var q0=Date.now();CS.api({a:'brain',last:last<0?999999:last},10000).then(function(r){
