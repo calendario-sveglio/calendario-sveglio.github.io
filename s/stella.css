@@ -6,3 +6,9 @@
 .radio b{color:var(--oro)}
 .riddle{font-size:21px;line-height:1.45;color:#fff;font-style:italic}
 @media (prefers-reduced-motion:reduce){.star{animation:none}}
+.slots{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.slots span{width:46px;height:56px;border-radius:12px;border:2px solid rgba(169,184,228,.35);display:flex;align-items:center;justify-content:center;font:600 30px Fredoka,Nunito,sans-serif;color:#fff;background:rgba(255,255,255,.05)}
+.slots span.ok{border-color:var(--oro);background:rgba(231,181,74,.16)}
+.slots span.now{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
+.inp{width:100%;box-sizing:border-box;font:600 34px Fredoka,Nunito,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:.2em;padding:12px;border-radius:16px;border:2px solid var(--oro);background:rgba(255,255,255,.06);color:#fff;outline:none}
+.msg{min-height:26px;font-size:17px;color:#ffd9a0;margin:10px 0}

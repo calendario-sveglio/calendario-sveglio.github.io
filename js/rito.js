@@ -53,28 +53,31 @@ var RITO = (function () {
     'Da allora, ogni sera, le lucciole si accendono una dopo l’altra.',
     'E nel bosco nessuno si perde più.'
   ].map(function (t) { return { t: t, v: 1 }; }) };
-  var CIARAMELLE = { tipo: 'leggi', titolo: 'Le ciaramelle', autore: 'Giovanni Pascoli', strofe: 2, righe: [
-    "Udii tra il sonno le ciaramelle,",
-    "ho udito un suono di ninne nanne.",
-    "Ci sono in cielo tutte le stelle,",
-    "ci sono i lumi nelle capanne.",
-    "Sono venute dai monti oscuri",
-    "le ciaramelle senza dir niente;",
-    "hanno destata ne’ suoi tuguri",
-    "tutta la buona povera gente.",
-    "Ognuno è sorto dal suo giaciglio;",
-    "accende il lume sotto la trave:",
-    "sanno quei lumi d’ombra e sbadiglio,",
-    "di cauti passi, di voce grave.",
-    "Le pie lucerne brillano intorno",
-    "là nella casa, qua su la siepe:",
-    "sembra la terra, prima del giorno,",
-    "un piccoletto grande presepe.",
-    "Nel cielo azzurro tutte le stelle",
-    "paion restare come in attesa;",
-    "ed ecco alzare le ciaramelle",
-    "il loro dolce suono di chiesa."
-  ].map(function (t) { return { t: t, v: 1 }; }) };
+  var CIARAMELLE = { tipo: 'ascolta', titolo: 'Le ciaramelle', autore: 'Giovanni Pascoli', voce: 'Nonno Ben', audioSigla: '/audio/r/ciaramelle_s.mp3?v=1', offset: 6.15, strofe: 2,
+    righe: [
+      "Udii tra il sonno le ciaramelle,",
+      "ho udito un suono di ninne nanne.",
+      "Ci sono in cielo tutte le stelle,",
+      "ci sono i lumi nelle capanne.",
+      "Sono venute dai monti oscuri",
+      "le ciaramelle senza dir niente;",
+      "hanno destata ne’ suoi tuguri",
+      "tutta la buona povera gente.",
+      "Ognuno è sorto dal suo giaciglio;",
+      "accende il lume sotto la trave:",
+      "sanno quei lumi d’ombra e sbadiglio,",
+      "di cauti passi, di voce grave.",
+      "Le pie lucerne brillano intorno",
+      "là nella casa, qua su la siepe:",
+      "sembra la terra, prima del giorno,",
+      "un piccoletto grande presepe.",
+      "Nel cielo azzurro tutte le stelle",
+      "paion restare come in attesa;",
+      "ed ecco alzare le ciaramelle",
+      "il loro dolce suono di chiesa."
+    ].map(function (t) { return { t: t, v: 1 }; }),
+    tempi: [18.75, 21.58, 24.57, 27.25, 30.64, 32.53, 35.28, 37.32, 40.42, 43.35, 45.9, 48.59, 51.95, 54.33, 57.34, 59.92, 63.07, 65.4, 68.1, 70.06],
+    fine: 77.40 };
   var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
@@ -135,9 +138,9 @@ var RITO = (function () {
     document.body.appendChild(ov);
     var $ = function (id) { return document.getElementById(id); };
     var L = R.righe, N = R.strofe === 1 ? L.filter(function (r) { return r.v === 1; }).length : L.length;
-    var OFF = R.tipo === 'canto' ? R.offset : 0, fine = R.tipo === 'canto' ? (R.strofe === 1 ? R.tempi[N] - 0.2 : R.fine) : 0, raf = 0, ANT = 0.35, chiuso = false;
+    var OFF = R.tipo !== 'leggi' ? R.offset : 0, fine = R.tipo === 'canto' ? (R.strofe === 1 ? R.tempi[N] - 0.2 : R.fine) : (R.tipo === 'ascolta' ? R.fine : 0), raf = 0, ANT = 0.35, chiuso = false;
     /* un solo lettore audio, avviato nell'istante del tocco: sigla, tic e canto sono nello stesso file */
-    var au = new Audio(R.tipo === 'canto' ? R.audioSigla : '/audio/r/sigla.mp3'); au.playsInline = true; au.preload = 'auto';
+    var au = new Audio(R.tipo !== 'leggi' ? R.audioSigla : '/audio/r/sigla.mp3'); au.playsInline = true; au.preload = 'auto';
     var tStart = performance.now(), audioOk = false;
     var p = au.play(); if (p && p.then) p.then(function () { audioOk = true; }).catch(function () { blocco(); }); else audioOk = true;
     function blocco() {
@@ -196,11 +199,13 @@ var RITO = (function () {
       } else if (fase === 0) { fase = 1; x.clearRect(0, 0, W, H); cv.style.display = 'none'; ov.classList.add('rt-lit'); }
       if (T >= 2.8 && T < 4.6) $('rt-tt').classList.add('on'); else $('rt-tt').classList.remove('on');
       if (T >= 5.0 && fase < 2) { fase = 2; ov.classList.remove('rt-hide'); }
-      if (R.tipo !== 'canto') {
+      if (R.tipo === 'leggi') {
         if (T >= 5.0 && !leggiPronta) { leggiPronta = true; leggi(); return; }
         raf = requestAnimationFrame(loop); return;
       }
-      if (T >= 5.0 && T < OFF) {
+      if (R.tipo === 'ascolta' && T >= 5.0 && (T < OFF || T - OFF + ANT < R.tempi[0])) {
+        $('rt-cu').classList.remove('rt-cd'); $('rt-pv').textContent = '\u00a0'; $('rt-ct').textContent = 'Ascoltate…'; $('rt-cf').textContent = ''; $('rt-nx').textContent = R.voce ? R.voce + ' recita ' + R.autore : '\u00a0'; $('rt-cu').style.setProperty('--p', '0%');
+      } else if (T >= 5.0 && T < OFF) {
         var n = T < 5.9 ? 3 : T < 6.8 ? 2 : 1;
         $('rt-cu').classList.add('rt-cd'); $('rt-ct').textContent = n + '…'; $('rt-cf').textContent = ''; $('rt-pv').textContent = '\u00a0'; $('rt-nx').textContent = L[0].t;
       } else if (T >= OFF) {
