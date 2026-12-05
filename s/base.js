@@ -3,7 +3,7 @@
   var out = document.getElementById('out');
   try { CS.snow(document.getElementById('snow')); } catch (e) {}
   var q = location.search, prova = /[?&]prova=1/.test(q);
-  var VIA = Date.UTC(2026, 11, 5, 20, 0, 0);
+  var VIA = Date.UTC(2026, 11, 5, 12, 0, 0); // PROVA: tornare a 20
   if (!prova && Date.now() < VIA) {
     out.innerHTML = '<div class="star" style="animation:none;opacity:.35">✦</div><h1>Non è ancora il momento</h1><p>La stazione radio si accende più tardi.</p>';
     return;

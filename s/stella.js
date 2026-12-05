@@ -3,7 +3,7 @@
   var S = window.STELLA, out = document.getElementById('out');
   try { CS.snow(document.getElementById('snow')); } catch (e) {}
   var prova = /[?&]prova=1/.test(location.search);
-  var VIA = Date.UTC(2026, 11, 5, 20, 0, 0); // sabato 5 dicembre, 21.00 a Roma
+  var VIA = Date.UTC(2026, 11, 5, 12, 0, 0); // PROVA: tornare a 20 // sabato 5 dicembre, 21.00 a Roma
   if (!prova && Date.now() < VIA) {
     out.innerHTML = '<div class="star" style="animation:none;opacity:.35">✦</div><h1>Non è ancora il momento</h1><p>Questa stella si accende più tardi.</p>';
     return;
