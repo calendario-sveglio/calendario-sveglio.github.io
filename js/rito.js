@@ -78,10 +78,10 @@ var RITO = (function () {
     ].map(function (t) { return { t: t, v: 1 }; }),
     tempi: [18.75, 21.58, 24.57, 27.25, 30.64, 32.53, 35.28, 37.32, 40.42, 43.35, 45.9, 48.59, 51.95, 54.33, 57.34, 59.92, 63.07, 65.4, 68.1, 70.06],
     fine: 77.40 };
-  var JINGLE = { tipo: 'canto', titolo: 'Jingle Bells', audioSigla: '/audio/r/jingle_s.mp3?v=1', offset: 8.16,
-    etichette: ['Prima volta', 'Ancora, più forte!'],
-    righe: [{"t": "Jingle bells, jingle bells,", "v": 1}, {"t": "jingle all the way!", "v": 1}, {"t": "Oh, what fun it is to ride in a", "v": 1}, {"t": "one-horse open sleigh, hey!", "v": 1}, {"t": "Jingle bells, jingle bells,", "v": 1}, {"t": "jingle all the way!", "v": 1}, {"t": "Oh, what fun it is to ride in a", "v": 1}, {"t": "one-horse open sleigh!", "v": 1}, {"t": "Jingle bells, jingle bells,", "v": 2}, {"t": "jingle all the way!", "v": 2}, {"t": "Oh, what fun it is to ride in a", "v": 2}, {"t": "one-horse open sleigh, hey!", "v": 2}, {"t": "Jingle bells, jingle bells,", "v": 2}, {"t": "jingle all the way!", "v": 2}, {"t": "Oh, what fun it is to ride in a", "v": 2}, {"t": "one-horse open sleigh!", "v": 2}],
-    tempi: [0.0, 2.31, 4.62, 6.92, 9.23, 11.54, 13.85, 16.15, 18.46, 20.77, 23.08, 25.38, 27.69, 30.0, 32.31, 34.62],
+  var JINGLE = { tipo: 'canto', titolo: 'Jingle Bells', audioSigla: '/audio/r/jingle_s.mp3?v=2', offset: 8.16,
+    etichette: ['Strofa', 'Ritornello'],
+    righe: [{"t": "Dashing through the snow,", "v": 1}, {"t": "in a one-horse open sleigh,", "v": 1}, {"t": "o’er the fields we go,", "v": 1}, {"t": "laughing all the way.", "v": 1}, {"t": "Bells on bobtail ring,", "v": 1}, {"t": "making spirits bright,", "v": 1}, {"t": "what fun it is to ride and sing", "v": 1}, {"t": "a sleighing song tonight!", "v": 1}, {"t": "Jingle bells, jingle bells,", "v": 2}, {"t": "jingle all the way!", "v": 2}, {"t": "Oh, what fun it is to ride", "v": 2}, {"t": "in a one-horse open sleigh, hey!", "v": 2}, {"t": "Jingle bells, jingle bells,", "v": 2}, {"t": "jingle all the way!", "v": 2}, {"t": "Oh, what fun it is to ride", "v": 2}, {"t": "in a one-horse open sleigh!", "v": 2}],
+    tempi: [0.0, 2.02, 4.62, 6.92, 9.23, 11.54, 13.56, 15.87, 18.46, 20.77, 23.08, 25.1, 27.69, 30.0, 32.31, 34.33],
     fine: 36.92, strofe: 2 };
   var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
@@ -158,7 +158,16 @@ var RITO = (function () {
     function chiudi() { chiuso = true; cancelAnimationFrame(raf); try { au.pause(); } catch (e) {} ov.remove(); }
     barra();
     function clock() { return audioOk && !au.paused ? au.currentTime : (audioOk ? au.currentTime : (performance.now() - tStart) / 1000); }
+    var lastI = -2;
+    function fit(el) {
+      if (R.tipo === 'leggi') return;
+      var tr = el.style.transition; el.style.transition = 'none'; el.style.fontSize = ''; el.style.whiteSpace = 'nowrap';
+      var w = el.parentNode.clientWidth, sw = el.scrollWidth;
+      if (sw > w && w > 0) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) * w / sw * 0.96).toFixed(1) + 'px';
+      void el.offsetWidth; el.style.transition = tr;
+    }
     function show(i, pr) {
+      if (i !== lastI) { lastI = i; setTimeout(function () { fit($('rt-pv')); fit($('rt-cu')); fit($('rt-nx')); }, 0); }
       $('rt-pv').textContent = i > 0 ? L[i - 1].t : '\u00a0';
       $('rt-ct').textContent = L[i].t; $('rt-cf').textContent = L[i].t;
       $('rt-nx').textContent = i < N - 1 ? L[i + 1].t : '\u00a0';
@@ -168,6 +177,7 @@ var RITO = (function () {
     function finito() {
       cancelAnimationFrame(raf); try { au.pause(); } catch (e) {}
       ov.classList.add('rt-done');
+      ['rt-pv', 'rt-cu', 'rt-nx'].forEach(function (id) { $(id).style.fontSize = ''; $(id).style.whiteSpace = ''; });
       $('rt-pv').textContent = '\u00a0'; $('rt-ct').textContent = 'Bravissimi!'; $('rt-cf').textContent = 'Bravissimi!'; $('rt-cu').style.setProperty('--p', '100%'); $('rt-cu').classList.remove('rt-cd', 'c2');
       $('rt-nx').textContent = 'La stella vi ha sentiti.'; $('rt-ve').textContent = 'Fine del rito';
       $('rt-bar').innerHTML = '<button class="g" id="rt-ok">Fatto! Ascoltiamo l’indizio</button>';
