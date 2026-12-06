@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prova del rito</title><meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="/css/cs.css?v=2"></head><body>
+<div class="w" id="st"></div>
+<script>
+var n=parseInt((location.search.match(/n=(\d+)/)||[])[1]||'6',10);
+</script>
+<script src="/js/rito.js?v=14"></script>
+<script>
+(function(){var st=document.getElementById('st');
+ function via(){RITO.lancio(st,n,fine,fine);var a=document.getElementById('rt-again');if(a)a.style.display='none';}
+ function fine(){st.innerHTML='<h1>Prova finita</h1><p>Questa è solo una prova: il calendario non sa niente.</p><button class="btn" id="re">Rifai la prova</button>';document.getElementById('re').onclick=via;}
+ via();})();
+</script></body></html>
