@@ -78,7 +78,12 @@ var RITO = (function () {
     ].map(function (t) { return { t: t, v: 1 }; }),
     tempi: [18.75, 21.58, 24.57, 27.25, 30.64, 32.53, 35.28, 37.32, 40.42, 43.35, 45.9, 48.59, 51.95, 54.33, 57.34, 59.92, 63.07, 65.4, 68.1, 70.06],
     fine: 77.40 };
-  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE };
+  var JINGLE = { tipo: 'canto', titolo: 'Jingle Bells', audioSigla: '/audio/r/jingle_s.mp3?v=1', offset: 8.16,
+    etichette: ['Prima volta', 'Ancora, più forte!'],
+    righe: [{"t": "Jingle bells, jingle bells,", "v": 1}, {"t": "jingle all the way!", "v": 1}, {"t": "Oh, what fun it is to ride in a", "v": 1}, {"t": "one-horse open sleigh, hey!", "v": 1}, {"t": "Jingle bells, jingle bells,", "v": 1}, {"t": "jingle all the way!", "v": 1}, {"t": "Oh, what fun it is to ride in a", "v": 1}, {"t": "one-horse open sleigh!", "v": 1}, {"t": "Jingle bells, jingle bells,", "v": 2}, {"t": "jingle all the way!", "v": 2}, {"t": "Oh, what fun it is to ride in a", "v": 2}, {"t": "one-horse open sleigh, hey!", "v": 2}, {"t": "Jingle bells, jingle bells,", "v": 2}, {"t": "jingle all the way!", "v": 2}, {"t": "Oh, what fun it is to ride in a", "v": 2}, {"t": "one-horse open sleigh!", "v": 2}],
+    tempi: [0.0, 2.31, 4.62, 6.92, 9.23, 11.54, 13.85, 16.15, 18.46, 20.77, 23.08, 25.38, 27.69, 30.0, 32.31, 34.62],
+    fine: 36.92, strofe: 2 };
+  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {
@@ -158,7 +163,7 @@ var RITO = (function () {
       $('rt-ct').textContent = L[i].t; $('rt-cf').textContent = L[i].t;
       $('rt-nx').textContent = i < N - 1 ? L[i + 1].t : '\u00a0';
       $('rt-cu').style.setProperty('--p', (pr * 100).toFixed(1) + '%');
-      if (R.tipo === 'canto') $('rt-ve').textContent = L[i].v === 1 ? 'Prima strofa' : 'Seconda strofa';
+      if (R.tipo === 'canto') $('rt-ve').textContent = R.etichette ? R.etichette[L[i].v - 1] : (L[i].v === 1 ? 'Prima strofa' : 'Seconda strofa');
     }
     function finito() {
       cancelAnimationFrame(raf); try { au.pause(); } catch (e) {}
