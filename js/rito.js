@@ -83,7 +83,23 @@ var RITO = (function () {
     righe: [{"t": "Dashing through the snow,", "v": 1}, {"t": "in a one-horse open sleigh,", "v": 1}, {"t": "o’er the fields we go,", "v": 1}, {"t": "laughing all the way.", "v": 1}, {"t": "Bells on bobtail ring,", "v": 1}, {"t": "making spirits bright,", "v": 1}, {"t": "what fun it is to ride and sing", "v": 1}, {"t": "a sleighing song tonight!", "v": 1}, {"t": "Jingle bells, jingle bells,", "v": 2}, {"t": "jingle all the way!", "v": 2}, {"t": "Oh, what fun it is to ride", "v": 2}, {"t": "in a one-horse open sleigh, hey!", "v": 2}, {"t": "Jingle bells, jingle bells,", "v": 2}, {"t": "jingle all the way!", "v": 2}, {"t": "Oh, what fun it is to ride", "v": 2}, {"t": "in a one-horse open sleigh!", "v": 2}],
     tempi: [0.0, 2.02, 4.62, 6.92, 9.23, 11.54, 13.56, 15.87, 18.46, 20.77, 23.08, 25.1, 27.69, 30.0, 32.31, 34.33],
     fine: 36.92, strofe: 2 };
-  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE };
+  var QUADERNO = { tipo: 'leggi', titolo: 'Il quaderno che aspettava i colori', strofe: 2, righe: [
+    'In fondo a uno scaffale viveva un quaderno grande, con tante pagine bianche.',
+    'Gli altri libri lo guardavano e ridevano: «Che noia, sei vuoto! Non hai niente da raccontare».',
+    'Il quaderno non sapeva cosa rispondere. Sfogliava le sue pagine e vedeva solo bianco, bianco, bianco.',
+    'Una sera di dicembre, due mani lo presero dallo scaffale e lo aprirono sul tavolo.',
+    'Sulla prima pagina comparve una carta, e accanto una foto: due bambini che ridevano vicino a un calendario di legno.',
+    'Il quaderno sentì un piccolo solletico, proprio lì, dove avevano attaccato il primo ricordo.',
+    'La sera dopo arrivò un’altra carta, poi un’altra ancora, e una pagina alla volta il bianco cominciò a riempirsi.',
+    'C’erano nomi scritti con le penne più belle, torce accese nel buio, stelle che parlavano via radio.',
+    'Gli altri libri smisero di ridere: «Ma da dove arriva tutta questa roba?», chiesero curiosi.',
+    '«Non lo so di preciso», rispose il quaderno. «So solo che ogni sera qualcuno mi regala un pezzetto della sua giornata.»',
+    'Una notte, mentre tutti dormivano, il quaderno si sfogliò da solo, piano piano, dall’inizio alla fine.',
+    'E capì una cosa importante: non era mai stato vuoto. Stava solo aspettando.',
+    'Aspettava le persone giuste, le sere giuste, e i ricordi che solo loro potevano dargli.',
+    'Da quella notte il quaderno non vede l’ora che arrivi domani: ci sono ancora tante pagine da colorare.'
+  ].map(function (t) { return { t: t, v: 1 }; }) };
+  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {
