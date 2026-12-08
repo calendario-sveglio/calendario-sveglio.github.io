@@ -99,7 +99,20 @@ var RITO = (function () {
     'Aspettava le persone giuste, le sere giuste, e i ricordi che solo loro potevano dargli.',
     'Da quella notte il quaderno non vede l’ora che arrivi domani: ci sono ancora tante pagine da colorare.'
   ].map(function (t) { return { t: t, v: 1 }; }) };
-  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO };
+  var SEDIA = { tipo: 'leggi', titolo: 'La sedia in più', strofe: 2, righe: [
+    'C’era una volta una squadra di esploratori che ogni sera si riuniva attorno a un vecchio tavolo.',
+    'Ognuno aveva la sua sedia e il suo compito: chi guardava le mappe, chi accendeva la lanterna.',
+    'Ma vicino alla finestra c’era una sedia che nessuno usava mai.',
+    '«Di chi è quella sedia?» chiese un giorno il più piccolo.',
+    '«Di qualcuno che non sa ancora di essere dei nostri», rispose il capo.',
+    'Così ogni sera la squadra lasciava sulla sedia una tazza calda, per sicurezza.',
+    'E ogni mattina la tazza era fredda, e la sedia vuota.',
+    'Finché una sera, mentre fuori nevicava, qualcuno bussò alla porta.',
+    'Era una persona che conoscevano da sempre, ma che non avevano mai invitato al tavolo.',
+    '«Siediti», dissero tutti insieme. «Ti stavamo aspettando.»',
+    'E da quella sera la squadra fu un po’ più grande, e la lanterna un po’ più luminosa.'
+  ].map(function (t) { return { t: t, v: 1 }; }) };
+  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {

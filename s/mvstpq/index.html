@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Missione</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C1C41">
+<style>
+@font-face{font-family:Fredoka;src:url(/fonts/Fredoka.ttf)}
+@font-face{font-family:Nunito;src:url(/fonts/Nunito.ttf)}
+html,body{margin:0;min-height:100%;background:#0C1C41;color:#fff;font-family:Nunito,system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;box-sizing:border-box;min-height:100vh}
+h1{font-family:Fredoka,Nunito,sans-serif;font-weight:600;color:#E7B54A;font-size:30px;margin:18px 0 10px}
+p{font-size:19px;line-height:1.45;color:#f3ead6;max-width:320px}
+.tag{font:600 13px Fredoka,Nunito,sans-serif;letter-spacing:2px;color:#0C1C41;background:#E7B54A;border-radius:20px;padding:6px 14px}
+</style>
+</head>
+<body>
+<div class="tag">★ MISSIONE ★</div>
+<div id="out">
+<h1>Non siete ancora arrivati…</h1>
+<p>Pazienza, esploratori! Questo adesivo si sveglia solo sul luogo della missione, il giorno giusto.</p>
+<p>Rimettete l’invito al sicuro e non ditelo a nessuno.</p>
+</div>
+<script>
+/* Pagina della prima missione (pasticceria). Contenuto vero da aggiungere quando c'è la data.
+   ATTIVA = Date.UTC(...) dell'ora di apertura; null = sempre chiusa. Prova: ?prova=1 */
+(function(){
+  var ATTIVA = null;
+  var prova = /[?&]prova=1/.test(location.search);
+  if (!(prova || (ATTIVA && Date.now() >= ATTIVA))) return;
+  document.getElementById('out').innerHTML = '<h1>Siete arrivati!</h1><p>(Istruzioni in preparazione.)</p>';
+})();
+</script>
+</body>
+</html>

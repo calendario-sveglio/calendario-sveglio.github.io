@@ -2,6 +2,8 @@
 (function () {
   var code = location.pathname.split('/').filter(Boolean)[1] || '';
   var stage = document.getElementById('stage'), out = document.getElementById('out'), num = document.getElementById('num'), dr = document.getElementById('drawer');
+  var TESSERE = { ukrvxb: 'valentina' }, MAMMA_B = '/b/vlmqtn/';
+  if (!CS.chi() && TESSERE[code]) { try { localStorage.setItem('calendario_chi', TESSERE[code]); } catch (e) {} }
   var who = CS.chi(), H = CS.esc;
   CS.snow(document.getElementById('snow'));
   if (!who) { chiedi(); return; }
@@ -57,7 +59,8 @@
       stage.className = 'stage open'; setNum('★');
       setTimeout(function () {
         out.innerHTML = '<h1>Ciao ' + H(r.nome) + ', ti riconosco</h1><div class="box" style="text-align:center"><b>Scheda di squadra</b><span style="font:600 26px Fredoka;color:#fff">' + H(r.nome) + '</span><br><span class="small">Membro della squadra del calendario</span></div>' +
-          (r.squadra ? '<p>Ora siete la mia squadra. A domani.</p>' : '') + casa();
+          (r.squadra ? '<p>Ora siete la mia squadra. A domani.</p>' : '') +
+          (who === 'valentina' ? '<div class="box"><b>Benvenuta in squadra!</b>Per avere il calendario sempre a portata di mano:<br>1. tocca il pulsante qui sotto;<br>2. nella pagina che si apre tocca <b style="display:inline;color:#fff;text-transform:none;letter-spacing:0;font-size:inherit">Condividi</b> (il quadrato con la freccia in su);<br>3. scegli «Aggiungi alla schermata Home», poi «Aggiungi».</div><a class="btn" href="' + MAMMA_B + '" style="text-decoration:none">Apri la mia pagina</a>' : '') + casa();
       }, 1400);
     } else if (v === 'tessera_altrui') {
       stage.className = 'stage shake'; setNum('★');
@@ -143,7 +146,7 @@
   }
   function chiedi() {
     stage.className = 'stage sleep';
-    out.innerHTML = '<h1>Chi sei?</h1><p>Non riconosco questo telefono.</p><button class="btn" data-c="filippo">Sono Filippo</button><button class="btn" data-c="flavia">Sono Flavia</button>';
+    out.innerHTML = '<h1>Chi sei?</h1><p>Non riconosco questo telefono.</p><button class="btn" data-c="filippo">Sono Filippo</button><button class="btn" data-c="flavia">Sono Flavia</button><button class="btn sec" data-c="valentina">Sono la mamma</button>';
     out.querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () { try { localStorage.setItem('calendario_chi', b.dataset.c); } catch (e) {} location.reload(); }; });
   }
 })();
