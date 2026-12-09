@@ -1,7 +1,7 @@
 /* Calendario sveglio · codice comune */
 var CS = (function () {
   var API = 'https://script.google.com/macros/s/AKfycbyVrY3-h4ZTisO63cJNrVFAp80yTznoG0GS2knP4ylUVb8NPR9e-xhCL2688zLkVcJz/exec';
-  var CARTE = {"1": "xbk5tykesa", "2": "td8qszh46q", "3": "cs65ncrucf", "4": "q6qm2atkfh", "5": "qm46mak2db", "6": "v49q2jqgen", "7": "eqkjdx94sh", "8": "", "9": "f73qyu6tw2", "10": "jbc9axks9h", "11": "4qxf4dd798", "12": "arhbsvwugr", "13": "8j2ebmd6e8", "14": "8jaa5d5bhe", "15": "f8uq4u4sck", "16": "fps6zhk85z", "17": "w3xggwtnxh", "18": "phbayb8vky", "19": "x62e8w32bq", "20": "ge7rkke7r7", "21": "7qu7b7mndr", "22": "33empthmyv"};
+  var CARTE = {"1": "xbk5tykesa", "2": "td8qszh46q", "3": "cs65ncrucf", "4": "q6qm2atkfh", "5": "qm46mak2db", "6": "v49q2jqgen", "7": "eqkjdx94sh", "8": "k3sqzpe8wv", "9": "f73qyu6tw2", "10": "r7tdxm2qha", "11": "h5vncw9ezu", "12": "x62e8w32bq", "13": "8j2ebmd6e8", "14": "8jaa5d5bhe", "15": "f8uq4u4sck", "16": "fps6zhk85z", "17": "w3xggwtnxh", "18": "phbayb8vky", "19": "", "20": "ge7rkke7r7", "21": "7qu7b7mndr", "22": "33empthmyv"};
   var NOMI = { filippo: 'Filippo', flavia: 'Flavia', valentina: 'Valentina' };
   function chi() {
     var q = new URLSearchParams(location.search).get('chi');
