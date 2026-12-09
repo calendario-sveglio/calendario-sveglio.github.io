@@ -112,7 +112,20 @@ var RITO = (function () {
     '«Siediti», dissero tutti insieme. «Ti stavamo aspettando.»',
     'E da quella sera la squadra fu un po’ più grande, e la lanterna un po’ più luminosa.'
   ].map(function (t) { return { t: t, v: 1 }; }) };
-  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA };
+  var DUEMETA = { tipo: 'leggi', titolo: 'Le due metà', strofe: 2, righe: [
+    'C’erano una volta due amici che abitavano ai due lati di un fiume.',
+    'Un giorno trovarono una vecchia mappa, strappata proprio a metà.',
+    'Ognuno ne prese un pezzo e lo portò a casa.',
+    'Il primo vedeva un bosco, una collina e una freccia che non portava da nessuna parte.',
+    'Il secondo vedeva un ponte, una grotta e una croce rossa in mezzo al nulla.',
+    'Per giorni ognuno provò a capire la sua metà, da solo.',
+    'Ma da solo nessuno dei due arrivava da qualche parte.',
+    'Allora una mattina si incontrarono sul ponte, ognuno con il suo pezzo in mano.',
+    'Avvicinarono le due metà, e il bordo strappato combaciava perfettamente.',
+    'La freccia del primo arrivava proprio alla croce del secondo.',
+    'E capirono che certe cose si vedono intere solo quando si mettono insieme.'
+  ].map(function (t) { return { t: t, v: 1 }; }) };
+  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA, 9: DUEMETA };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {
