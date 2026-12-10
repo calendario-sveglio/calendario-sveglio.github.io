@@ -125,7 +125,26 @@ var RITO = (function () {
     'La freccia del primo arrivava proprio alla croce del secondo.',
     'E capirono che certe cose si vedono intere solo quando si mettono insieme.'
   ].map(function (t) { return { t: t, v: 1 }; }) };
-  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA, 9: DUEMETA };
+  var PRESEPIO = { tipo: 'ascolta', titolo: 'Il presepio', autore: 'Gabriele D’Annunzio', voce: 'Nonno Ben', audioSigla: '/audio/r/presepio_s.mp3?v=1', offset: 6.15, strofe: 2,
+    righe: [
+      "A Ceppo si faceva un presepino",
+      "con la sua brava stella inargentata,",
+      "coi Magi, coi pastori, per benino",
+      "e la campagna tutta infarinata.",
+      "La sera io recitavo un sermoncino",
+      "con una voce da messa cantata,",
+      "e per quel mio garbetto birichino",
+      "buscavo baci e pezzi di schiacciata.",
+      "Poi verso tardi tu m’accompagnavi",
+      "alla nonna con dir: «Stanotte l’Angelo",
+      "ti porterà chi sa che bei regali!».",
+      "E mentre i sogni m’arridean soavi,",
+      "tu piano, piano mi venivi a mettere",
+      "confetti e soldarelli fra’ i guanciali."
+    ].map(function (t) { return { t: t, v: 1 }; }),
+    tempi: [18.32, 20.96, 23.6, 26.52, 29.28, 31.84, 34.16, 36.4, 39.48, 42.0, 45.12, 47.92, 50.76, 53.52],
+    fine: 57.5 };
+  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA, 9: DUEMETA, 10: PRESEPIO };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {
