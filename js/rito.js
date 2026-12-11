@@ -144,7 +144,11 @@ var RITO = (function () {
     ].map(function (t) { return { t: t, v: 1 }; }),
     tempi: [18.32, 20.96, 23.6, 26.52, 29.28, 31.84, 34.16, 36.4, 39.48, 42.0, 45.12, 47.92, 50.76, 53.52],
     fine: 57.5 };
-  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA, 9: DUEMETA, 10: PRESEPIO };
+  var WEWISH = { tipo: 'canto', titolo: 'We Wish You a Merry Christmas', audioSigla: '/audio/r/wewish_s.mp3?v=1', offset: 8.16,
+    righe: [{"t": "We wish you a merry Christmas,", "v": 1}, {"t": "we wish you a merry Christmas,", "v": 1}, {"t": "we wish you a merry Christmas", "v": 1}, {"t": "and a happy New Year!", "v": 1}, {"t": "Good tidings we bring", "v": 1}, {"t": "to you and your kin;", "v": 1}, {"t": "good tidings for Christmas", "v": 1}, {"t": "and a happy New Year!", "v": 1}, {"t": "Oh, bring us some figgy pudding,", "v": 2}, {"t": "oh, bring us some figgy pudding,", "v": 2}, {"t": "oh, bring us some figgy pudding", "v": 2}, {"t": "and bring it right here!", "v": 2}, {"t": "Good tidings we bring", "v": 2}, {"t": "to you and your kin;", "v": 2}, {"t": "good tidings for Christmas", "v": 2}, {"t": "and a happy New Year!", "v": 2}],
+    tempi: [0.04, 2.35, 4.66, 6.97, 9.27, 11.59, 13.89, 16.21, 18.52, 20.83, 23.14, 25.45, 27.75, 30.07, 32.37, 34.69],
+    fine: 36.9, strofe: 2 };
+  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA, 9: DUEMETA, 10: PRESEPIO, 11: WEWISH };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {
