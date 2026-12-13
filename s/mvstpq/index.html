@@ -12,8 +12,15 @@
 html,body{margin:0;min-height:100%;background:#0C1C41;color:#fff;font-family:Nunito,system-ui,sans-serif}
 body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;box-sizing:border-box;min-height:100vh}
 h1{font-family:Fredoka,Nunito,sans-serif;font-weight:600;color:#E7B54A;font-size:30px;margin:18px 0 10px}
-p{font-size:19px;line-height:1.45;color:#f3ead6;max-width:320px}
+p{font-size:19px;line-height:1.45;color:#f3ead6;max-width:330px;margin:10px auto}
 .tag{font:600 13px Fredoka,Nunito,sans-serif;letter-spacing:2px;color:#0C1C41;background:#E7B54A;border-radius:20px;padding:6px 14px}
+.btn{font:600 22px Fredoka,Nunito,sans-serif;color:#0C1C41;background:#E7B54A;border:0;border-radius:40px;padding:16px 34px;margin:22px 0 8px;box-shadow:0 0 24px rgba(231,181,74,.45)}
+.btn.sec{font-size:16px;padding:10px 22px;background:transparent;color:#E7B54A;border:1.5px solid #E7B54A;box-shadow:none}
+.box{background:rgba(255,255,255,.07);border:1px solid rgba(231,181,74,.35);border-radius:14px;padding:12px 16px;max-width:330px;margin:14px auto}
+.box b{display:block;color:#E7B54A;font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin-bottom:4px}
+.hide{display:none}
+.cifra{font:600 150px/1 Fredoka,Nunito,sans-serif;color:#FFE3A0;text-shadow:0 0 30px #E7B54A,0 0 70px rgba(231,181,74,.7);transform:scale(.3);opacity:0;transition:all 1.4s cubic-bezier(.2,1.4,.4,1);margin:10px 0}
+.cifra.on{transform:scale(1);opacity:1}
 </style>
 </head>
 <body>
@@ -23,14 +30,25 @@ p{font-size:19px;line-height:1.45;color:#f3ead6;max-width:320px}
 <p>Pazienza, esploratori! Questo adesivo si sveglia solo sul luogo della missione, il giorno giusto.</p>
 <p>Rimettete l’invito al sicuro e non ditelo a nessuno.</p>
 </div>
+<audio id="v" src="/audio/m/m1_arrivo.mp3?v=1" preload="auto" playsinline></audio>
 <script>
-/* Pagina della prima missione (pasticceria). Contenuto vero da aggiungere quando c'è la data.
-   ATTIVA = Date.UTC(...) dell'ora di apertura; null = sempre chiusa. Prova: ?prova=1 */
+/* Prima missione (pasticceria), primo tocco: arrivo e prova.
+   ATTIVA = 13 dicembre 2026 alle 16.30 ora italiana. Prova: ?prova=1 */
 (function(){
-  var ATTIVA = null;
+  var ATTIVA = Date.UTC(2026, 11, 13, 15, 30);
   var prova = /[?&]prova=1/.test(location.search);
-  if (!(prova || (ATTIVA && Date.now() >= ATTIVA))) return;
-  document.getElementById('out').innerHTML = '<h1>Siete arrivati!</h1><p>(Istruzioni in preparazione.)</p>';
+  if (!(prova || Date.now() >= ATTIVA)) return;
+  var v = document.getElementById('v');
+  document.getElementById('out').innerHTML =
+    '<h1>Siete arrivati!</h1><p>Il calendario vi ha seguiti fin qui. Ha qualcosa da dirvi.</p>' +
+    '<button class="btn" id="go">▶ Ascolta</button>' +
+    '<div id="dopo" class="hide">' +
+    '<div class="box"><b>La prova</b>Filippo e Flavia, al bancone da soli: un dolce a testa, più uno per la mamma e uno per papà.</div>' +
+    '<p>Poi sedetevi tutti insieme… e tenete gli occhi bene aperti.</p>' +
+    '<button class="btn sec" id="again">Ascolta di nuovo</button></div>';
+  function play(){ try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {} }
+  document.getElementById('go').onclick = function(){ this.style.display = 'none'; document.getElementById('dopo').classList.remove('hide'); play(); };
+  document.getElementById('again').onclick = play;
 })();
 </script>
 </body>
