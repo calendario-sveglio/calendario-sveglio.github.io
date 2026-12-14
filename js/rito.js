@@ -158,7 +158,22 @@ var RITO = (function () {
     righe: [{"t": "O Christmas tree, O Christmas tree,", "v": 1}, {"t": "how lovely are thy branches!", "v": 1}, {"t": "Not only green when summer’s here,", "v": 1}, {"t": "but also when ’tis cold and drear.", "v": 1}, {"t": "O Christmas tree, O Christmas tree,", "v": 1}, {"t": "how lovely are thy branches!", "v": 1}, {"t": "O Christmas tree, O Christmas tree,", "v": 2}, {"t": "much pleasure thou can’st give me!", "v": 2}, {"t": "How often has the Christmas tree", "v": 2}, {"t": "afforded me the greatest glee!", "v": 2}, {"t": "O Christmas tree, O Christmas tree,", "v": 2}, {"t": "much pleasure thou can’st give me!", "v": 2}, {"t": "O Christmas tree, O Christmas tree,", "v": 3}, {"t": "thy candles shine out brightly!", "v": 3}, {"t": "Each bough doth hold its tiny light", "v": 3}, {"t": "that makes each toy to sparkle bright.", "v": 3}, {"t": "O Christmas tree, O Christmas tree,", "v": 3}, {"t": "thy candles shine out brightly!", "v": 3}],
     tempi: [0.07, 3.86, 7.3, 11.52, 15.4, 19.18, 23.71, 27.5, 30.94, 35.16, 39.04, 42.82, 47.35, 51.14, 54.58, 58.8, 62.68, 66.46],
     fine: 71.3, strofe: 3 };
-  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA, 9: DUEMETA, 10: PRESEPIO, 11: WEWISH, 12: DECK, 13: TANN };
+  var STANZA = { tipo: 'leggi', titolo: 'La stanza che non voleva dormire', strofe: 2, righe: [
+    'C’era una volta una cameretta che, di notte, non riusciva a dormire.',
+    'Di giorno era piena di voci, di risate, di zaini buttati per terra e di calzini spaiati.',
+    'Ma la sera, quando la luce si spegneva, diventava silenziosa silenziosa.',
+    '«Tutti dormono», pensava la cameretta, «e io resto qui, al buio, da sola.»',
+    'Le provò tutte: contò i libri sullo scaffale, ascoltò il ticchettio del termosifone, guardò le ombre sul soffitto.',
+    'Ma il sonno non arrivava mai.',
+    'Una sera, dalla finestra, entrò un piccolo raggio di luna.',
+    '«Perché sei ancora sveglia?» le chiese il raggio.',
+    '«Perché nessuno mi dà mai la buonanotte», rispose la cameretta.',
+    'Il raggio sorrise, e si posò piano sul cuscino dei due bambini che dormivano lì.',
+    '«Guarda meglio», le disse. «Ogni sera, prima di chiudere gli occhi, ti respirano accanto. È il loro modo di dirti buonanotte.»',
+    'Da quella notte la cameretta imparò ad ascoltare i respiri, uno lento e uno un po’ più veloce.',
+    'E si addormentò anche lei, cullata, come la stanza più fortunata del mondo.'
+  ].map(function (t) { return { t: t, v: 1 }; }) };
+  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA, 9: DUEMETA, 10: PRESEPIO, 11: WEWISH, 12: DECK, 13: TANN, 14: STANZA };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {
