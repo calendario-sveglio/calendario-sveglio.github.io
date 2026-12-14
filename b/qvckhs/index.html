@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cameretta</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C1C41">
+<style>
+html,body{margin:0;min-height:100%;background:#0C1C41;color:#f3ead6;font-family:system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:28px;box-sizing:border-box;text-align:center}
+h1{color:#E7B54A;font-size:24px;margin:0 0 8px}
+p{font-size:16px;line-height:1.4;max-width:320px;opacity:.85}
+button{font:600 21px system-ui,sans-serif;border:0;border-radius:40px;padding:18px 30px;margin:14px 0;width:280px}
+#go{background:#E7B54A;color:#0C1C41;box-shadow:0 0 24px rgba(231,181,74,.4)}
+#qui{background:transparent;color:#E7B54A;border:1.5px solid #E7B54A;font-size:16px;padding:12px 20px}
+#stato{min-height:24px;font-size:15px;color:#9fd49a}
+</style>
+</head>
+<body>
+<h1>🌙 Buonanotte cameretta</h1>
+<p>Premi quando sono a letto, con la luce ambra già accesa. La voce esce dall’Echo della cameretta.</p>
+<button id="go">▶ Fai parlare la cameretta</button>
+<div id="stato"></div>
+<button id="qui">Riserva: suona da questo telefono</button>
+<audio id="a" src="/audio/m/cameretta.mp3?v=1" preload="auto" playsinline></audio>
+<script>
+(function () {
+  var LUCI = 'https://script.google.com/macros/s/AKfycbz1miY9I99etPtwDBb3Lllc3_z4O6n8fuZlp5qjT6iWL9MWs9VLR5CdBmaAmmR3p2RKiA/exec';
+  var nome = (location.search.match(/[?&]a=([a-z0-9_-]+)/i) || [])[1] || 'cameretta';
+  var st = document.getElementById('stato'), go = document.getElementById('go');
+  go.onclick = function () {
+    go.disabled = true; st.textContent = 'Invio…';
+    try {
+      fetch(LUCI + '?k=lucciola24&fase=cameretta&audio=' + nome + '&_=' + Date.now(), { mode: 'no-cors', credentials: 'omit' })
+        .then(function () { st.textContent = 'Inviato ✓ (tra pochi secondi parla)'; })
+        .catch(function () { st.textContent = 'Non inviato: usa la riserva qui sotto'; });
+    } catch (e) { st.textContent = 'Non inviato: usa la riserva qui sotto'; }
+    setTimeout(function () { go.disabled = false; }, 8000);
+  };
+  document.getElementById('qui').onclick = function () {
+    var a = document.getElementById('a'); a.src = '/audio/m/' + nome + '.mp3?v=1';
+    try { a.currentTime = 0; a.play(); } catch (e) {}
+  };
+})();
+</script>
+</body>
+</html>
