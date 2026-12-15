@@ -173,7 +173,8 @@ var RITO = (function () {
     'Da quella notte la cameretta imparò ad ascoltare i respiri, uno lento e uno un po’ più veloce.',
     'E si addormentò anche lei, cullata, come la stanza più fortunata del mondo.'
   ].map(function (t) { return { t: t, v: 1 }; }) };
-  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA, 9: DUEMETA, 10: PRESEPIO, 11: WEWISH, 12: DECK, 13: TANN, 14: STANZA };
+  var NEVE = { tipo: 'leggi', titolo: 'Silenzio di neve', strofe: 2, righe: [{"t": "Quando la neve scende piano piano,", "v": 1}, {"t": "non fa rumore, non tende la mano:", "v": 1}, {"t": "si posa sui tetti, sui rami, sui prati,", "v": 1}, {"t": "e copre di bianco i sentieri passati.", "v": 1}, {"t": "La notte ha una voce sottile sottile,", "v": 1}, {"t": "la sente soltanto chi ha il cuore gentile:", "v": 1}, {"t": "il passo di un gatto, il respiro del mare,", "v": 1}, {"t": "la stella che brilla e non sa di brillare.", "v": 1}, {"t": "Stasera, squadra, teniamo il segreto:", "v": 1}, {"t": "un dito sul naso, un passo più quieto.", "v": 1}, {"t": "Perché nel silenzio, se tendi l’orecchio,", "v": 1}, {"t": "Natale bussa piano, come un amico vecchio.", "v": 1}] };
+  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA, 9: DUEMETA, 10: PRESEPIO, 11: WEWISH, 12: DECK, 13: TANN, 14: STANZA, 15: NEVE };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {
