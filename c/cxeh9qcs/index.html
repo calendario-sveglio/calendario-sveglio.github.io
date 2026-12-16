@@ -34,7 +34,7 @@ small{color:#8a96b8;display:block;margin-top:18px}</style></head><body>
   var LUCI='https://script.google.com/macros/s/AKfycbz1miY9I99etPtwDBb3Lllc3_z4O6n8fuZlp5qjT6iWL9MWs9VLR5CdBmaAmmR3p2RKiA/exec',LK='lucciola24',FASE={sveglia:'sveglia',apri:'cassetto',rito:'rito',indizio:'indizio',trovato:'trovato'},luciFatte={};
   function luci(id){var m=/^s(\d+)_(sveglia|apri|rito|indizio|trovato)$/.exec(id||'');if(!m)return false;var k=m[1]+m[2],t=Date.now();if(luciFatte[k]&&t-luciFatte[k]<60000)return false;luciFatte[k]=t;var f=FASE[m[2]];
     try{fetch(LUCI+'?k='+LK+'&fase='+f+'&_='+t,{mode:'no-cors',credentials:'omit'}).catch(function(){})}catch(e){}log('luci: '+f);return true}
-  var CAM={'s15_indizio':'s15','s16_indizio':'s16'},CAMPAUSA={'s16':18000},camFatte={};
+  var CAM={'s15_indizio':'s15','s16_indizio':'s16'},CAMPAUSA={'s16':15000},camFatte={};
   function cam(id){var n=CAM[id||''];if(!n)return;var t=Date.now();if(camFatte[n]&&t-camFatte[n]<60000)return;camFatte[n]=t;var vai=function(){try{fetch(LUCI+'?k='+LK+'&fase=cameretta&audio='+n+'&_='+Date.now(),{mode:'no-cors',credentials:'omit'}).catch(function(){})}catch(e){}log('cameretta: '+n)};if(CAMPAUSA[n]){log('cameretta tra '+(CAMPAUSA[n]/1000)+' s');setTimeout(vai,CAMPAUSA[n])}else vai()}
   function scalda(){var h=new Date().getHours();if(h>=20&&h<=23){try{fetch(LUCI+'?k='+LK+'&fase=ping&_='+Date.now(),{mode:'no-cors',credentials:'omit'}).catch(function(){})}catch(e){}}}
   setInterval(scalda,240000);setTimeout(scalda,5000);
