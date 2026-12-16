@@ -4,7 +4,7 @@ button{display:block;width:100%;max-width:420px;margin:14px auto;padding:18px;fo
 button.sec{background:#24376a;color:#e8ecf7}.ok{color:#7fd38a;font-weight:600}.no{color:#e58a8a;font-weight:600}
 #log{margin:16px auto 0;max-width:420px;text-align:left;font-size:14px;color:#a9b3cc}#log div{border-top:1px solid #24376a;padding:5px 0}
 small{color:#8a96b8;display:block;margin-top:18px}</style></head><body>
-<div id="st">Cervello del calendario</div><small style="margin:4px 0 0">versione 13</small>
+<div id="st">Cervello del calendario</div><small style="margin:4px 0 0">versione 14</small>
 <button id="go">Tocca per svegliare il cervello</button>
 <button id="test" class="sec" style="display:none">Prova le campanelle</button>
 <div id="info"></div><div id="log"></div>
@@ -34,8 +34,8 @@ small{color:#8a96b8;display:block;margin-top:18px}</style></head><body>
   var LUCI='https://script.google.com/macros/s/AKfycbz1miY9I99etPtwDBb3Lllc3_z4O6n8fuZlp5qjT6iWL9MWs9VLR5CdBmaAmmR3p2RKiA/exec',LK='lucciola24',FASE={sveglia:'sveglia',apri:'cassetto',rito:'rito',indizio:'indizio',trovato:'trovato'},luciFatte={};
   function luci(id){var m=/^s(\d+)_(sveglia|apri|rito|indizio|trovato)$/.exec(id||'');if(!m)return false;var k=m[1]+m[2],t=Date.now();if(luciFatte[k]&&t-luciFatte[k]<60000)return false;luciFatte[k]=t;var f=FASE[m[2]];
     try{fetch(LUCI+'?k='+LK+'&fase='+f+'&_='+t,{mode:'no-cors',credentials:'omit'}).catch(function(){})}catch(e){}log('luci: '+f);return true}
-  var CAM={'s15_indizio':'s15'},camFatte={};
-  function cam(id){var n=CAM[id||''];if(!n)return;var t=Date.now();if(camFatte[n]&&t-camFatte[n]<60000)return;camFatte[n]=t;try{fetch(LUCI+'?k='+LK+'&fase=cameretta&audio='+n+'&_='+t,{mode:'no-cors',credentials:'omit'}).catch(function(){})}catch(e){}log('cameretta: '+n)}
+  var CAM={'s15_indizio':'s15','s16_indizio':'s16'},CAMPAUSA={'s16':18000},camFatte={};
+  function cam(id){var n=CAM[id||''];if(!n)return;var t=Date.now();if(camFatte[n]&&t-camFatte[n]<60000)return;camFatte[n]=t;var vai=function(){try{fetch(LUCI+'?k='+LK+'&fase=cameretta&audio='+n+'&_='+Date.now(),{mode:'no-cors',credentials:'omit'}).catch(function(){})}catch(e){}log('cameretta: '+n)};if(CAMPAUSA[n]){log('cameretta tra '+(CAMPAUSA[n]/1000)+' s');setTimeout(vai,CAMPAUSA[n])}else vai()}
   function scalda(){var h=new Date().getHours();if(h>=20&&h<=23){try{fetch(LUCI+'?k='+LK+'&fase=ping&_='+Date.now(),{mode:'no-cors',credentials:'omit'}).catch(function(){})}catch(e){}}}
   setInterval(scalda,240000);setTimeout(scalda,5000);
   var suona='';
