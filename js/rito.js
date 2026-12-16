@@ -174,7 +174,15 @@ var RITO = (function () {
     'E si addormentò anche lei, cullata, come la stanza più fortunata del mondo.'
   ].map(function (t) { return { t: t, v: 1 }; }) };
   var NEVE = { tipo: 'leggi', titolo: 'Silenzio di neve', strofe: 2, righe: [{"t": "Quando la neve scende piano piano,", "v": 1}, {"t": "non fa rumore, non tende la mano:", "v": 1}, {"t": "si posa sui tetti, sui rami, sui prati,", "v": 1}, {"t": "e copre di bianco i sentieri passati.", "v": 1}, {"t": "La notte ha una voce sottile sottile,", "v": 1}, {"t": "la sente soltanto chi ha il cuore gentile:", "v": 1}, {"t": "il passo di un gatto, il respiro del mare,", "v": 1}, {"t": "la stella che brilla e non sa di brillare.", "v": 1}, {"t": "Stasera, squadra, teniamo il segreto:", "v": 1}, {"t": "un dito sul naso, un passo più quieto.", "v": 1}, {"t": "Perché nel silenzio, se tendi l’orecchio,", "v": 1}, {"t": "Natale bussa piano, come un amico vecchio.", "v": 1}] };
-  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA, 9: DUEMETA, 10: PRESEPIO, 11: WEWISH, 12: DECK, 13: TANN, 14: STANZA, 15: NEVE };
+  var GOZZANO = { tipo: 'ascolta', titolo: 'È nato! Alleluia!', autore: 'Guido Gozzano', voce: 'Nonno Ben', audioSigla: '/audio/r/gozzano_s.mp3?v=1', offset: 6.15, strofe: 2,
+    righe: ["È nato il Sovrano Bambino,", "è nato! Alleluia, alleluia!", "La notte che già fu sì buia", "risplende d’un astro divino.", "Orsù, cornamuse, più gaie", "suonate! Squillate, campane!", "Venite, pastori e massaie,", "o genti vicine e lontane!", "Non sete, non molli tappeti,", "ma, come nei libri hanno detto", "da quattromill’anni i profeti,", "un poco di paglia ha per letto.", "Da quattromill’anni s’attese", "quest’ora su tutte le ore.", "È nato, è nato il Signore!", "È nato nel nostro paese!", "Risplende d’un astro divino", "la notte che già fu sì buia.", "È nato il Sovrano Bambino.", "È nato! Alleluia, alleluia!"],
+    tempi: [4.4, 6.68, 10.08, 12.24, 14.56, 16.72, 19.28, 21.28, 23.8, 26.4, 28.24, 30.4, 32.72, 34.72, 36.88, 39.28, 41.36, 43.28, 45.72, 47.92],
+    fine: 51.6 };
+  var PASCOLI_NEVE = { tipo: 'ascolta', titolo: 'Lenta la neve fiocca', autore: 'Giovanni Pascoli', voce: 'Nonno Ben', audioSigla: '/audio/r/neve_s.mp3?v=1', offset: 6.15, strofe: 2,
+    righe: ["Lenta la neve fiocca, fiocca, fiocca.", "Senti: una zana dondola pian piano.", "Un bimbo piange, il piccol dito in bocca;", "canta una vecchia, il mento sulla mano.", "La vecchia canta: «Intorno al tuo lettino", "c’è rose e gigli, tutto un bel giardino».", "Nel bel giardino il bimbo s’addormenta.", "La neve fiocca lenta, lenta, lenta."],
+    tempi: [4.56, 9.44, 13.04, 16.32, 19.52, 22.72, 26.24, 29.65],
+    fine: 34.3 };
+  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA, 9: DUEMETA, 10: PRESEPIO, 11: WEWISH, 12: DECK, 13: TANN, 14: STANZA, 15: NEVE, 16: PASCOLI_NEVE, 23: GOZZANO };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {
