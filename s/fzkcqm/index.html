@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Per te</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C1C41">
+<style>
+@font-face{font-family:Fredoka;src:url(/fonts/Fredoka.ttf)}
+@font-face{font-family:Nunito;src:url(/fonts/Nunito.ttf)}
+html,body{margin:0;min-height:100%;background:#0C1C41;color:#fff;font-family:Nunito,system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;box-sizing:border-box;min-height:100vh}
+h1{font-family:Fredoka,Nunito,sans-serif;font-weight:600;color:#E7B54A;font-size:30px;margin:18px 0 10px}
+p{font-size:19px;line-height:1.45;color:#f3ead6;max-width:330px;margin:10px auto}
+.tag{font:600 13px Fredoka,Nunito,sans-serif;letter-spacing:2px;color:#0C1C41;background:#E7B54A;border-radius:20px;padding:6px 14px}
+.btn{font:600 22px Fredoka,Nunito,sans-serif;color:#0C1C41;background:#E7B54A;border:0;border-radius:40px;padding:16px 34px;margin:22px 0 8px;box-shadow:0 0 24px rgba(231,181,74,.45)}
+.btn.sec{font-size:16px;padding:10px 22px;background:transparent;color:#E7B54A;border:1.5px solid #E7B54A;box-shadow:none}
+.box{background:rgba(255,255,255,.07);border:1px solid rgba(231,181,74,.35);border-radius:14px;padding:12px 16px;max-width:330px;margin:14px auto}
+.box b{display:block;color:#E7B54A;font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin-bottom:4px}
+.hide{display:none}
+.cifra{font:600 150px/1 Fredoka,Nunito,sans-serif;color:#FFE3A0;text-shadow:0 0 30px #E7B54A,0 0 70px rgba(231,181,74,.7);transform:scale(.3);opacity:0;transition:all 1.4s cubic-bezier(.2,1.4,.4,1);margin:10px 0}
+.cifra.on{transform:scale(1);opacity:1}
+</style>
+</head>
+<body>
+<div class="tag">★ PER TE ★</div>
+<div id="out">
+<h1>Non ancora, mamma!</h1>
+<p>Questo sigillo si sveglia la mattina della vigilia di Natale.</p>
+<p>Fino ad allora, il tuo momento resta un segreto.</p>
+</div>
+<script>
+(function(){
+  // DA COMPILARE dopo la prenotazione: QUANDO e DOVE
+  var ATTIVA = Date.UTC(2026, 11, 24, 7, 0);
+  var QUANDO = '';
+  var DOVE = '';
+  var prova = /[?&]prova=1/.test(location.search);
+  if (!(prova || Date.now() >= ATTIVA)) return;
+  var html = '<h1>È arrivato il tuo momento!</h1><p>Oggi un’ora è tutta per te. Al resto pensa la squadra.</p>';
+  if (QUANDO) html += '<div class="box"><b>' + QUANDO + '</b>' + DOVE + '</div>';
+  else html += '<p>I postini ti daranno tutti i dettagli.</p>';
+  document.getElementById('out').innerHTML = html;
+})();
+</script>
+</body>
+</html>
