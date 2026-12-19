@@ -38,7 +38,7 @@ p{font-size:19px;line-height:1.45;color:#f3ead6;max-width:330px;margin:10px auto
   var DOVE = '';
   var prova = /[?&]prova=1/.test(location.search);
   if (!(prova || Date.now() >= ATTIVA)) return;
-  var html = '<h1>È arrivato il tuo momento!</h1><p>Oggi un’ora è tutta per te. Al resto pensa la squadra.</p>';
+  var html = '<h1>È arrivato il tuo momento!</h1><p>Oggi un’ora è tutta per te: non pensare a nient’altro se non a Valentina.</p>';
   if (QUANDO) html += '<div class="box"><b>' + QUANDO + '</b>' + DOVE + '</div>';
   else html += '<p>I postini ti daranno tutti i dettagli.</p>';
   document.getElementById('out').innerHTML = html;
