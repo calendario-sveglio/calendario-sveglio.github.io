@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Missione</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0C1C41">
+<style>
+@font-face{font-family:Fredoka;src:url(/fonts/Fredoka.ttf)}
+@font-face{font-family:Nunito;src:url(/fonts/Nunito.ttf)}
+html,body{margin:0;min-height:100%;background:#0C1C41;color:#fff;font-family:Nunito,system-ui,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;box-sizing:border-box;min-height:100vh}
+h1{font-family:Fredoka,Nunito,sans-serif;font-weight:600;color:#E7B54A;font-size:30px;margin:18px 0 10px}
+p{font-size:19px;line-height:1.45;color:#f3ead6;max-width:330px;margin:10px auto}
+.tag{font:600 13px Fredoka,Nunito,sans-serif;letter-spacing:2px;color:#0C1C41;background:#E7B54A;border-radius:20px;padding:6px 14px}
+.btn{font:600 22px Fredoka,Nunito,sans-serif;color:#0C1C41;background:#E7B54A;border:0;border-radius:40px;padding:16px 34px;margin:22px 0 8px;box-shadow:0 0 24px rgba(231,181,74,.45)}
+.btn.sec{font-size:16px;padding:10px 22px;background:transparent;color:#E7B54A;border:1.5px solid #E7B54A;box-shadow:none}
+.box{background:rgba(255,255,255,.07);border:1px solid rgba(231,181,74,.35);border-radius:14px;padding:12px 16px;max-width:330px;margin:14px auto}
+.box b{display:block;color:#E7B54A;font-family:Fredoka,Nunito,sans-serif;font-weight:600;margin-bottom:4px}
+.hide{display:none}
+.cifra{font:600 150px/1 Fredoka,Nunito,sans-serif;color:#FFE3A0;text-shadow:0 0 30px #E7B54A,0 0 70px rgba(231,181,74,.7);transform:scale(.3);opacity:0;transition:all 1.4s cubic-bezier(.2,1.4,.4,1);margin:10px 0}
+.cifra.on{transform:scale(1);opacity:1}
+</style>
+</head>
+<body>
+<div class="tag">★ MISSIONE ★</div>
+<div id="out">
+<h1>Non è ancora il momento…</h1>
+<p>Questa busta si apre solo alla fine della missione. Pazienza, esploratrice!</p>
+</div>
+<audio id="v" src="/audio/m/m3_flavia_cifra.mp3?v=1" preload="auto" playsinline></audio>
+<script>
+/* Missione 3 (hair salon): terza cifra (3). Attiva alle 14 ora italiana.
+   ATTIVA = 13 dicembre 2026 alle 16.30 ora italiana. Prova: ?prova=1 */
+(function(){
+  var ATTIVA = Date.UTC(2026, 11, 19, 13, 0), CIFRA = '3', QUANDO = 10.7;
+  var prova = /[?&]prova=1/.test(location.search);
+  if (!(prova || Date.now() >= ATTIVA)) return;
+  var v = document.getElementById('v'), visto = false;
+  try { visto = localStorage.getItem('m3_cifra') === '1'; } catch (e) {}
+  document.getElementById('out').innerHTML =
+    '<h1>Eccola, Flavia!</h1><p>La tua busta è arrivata. Prima di aprirla, ascolta.</p>' +
+    '<button class="btn" id="go">▶ Ascolta</button>' +
+    '<div class="cifra" id="c">' + CIFRA + '</div>' +
+    '<div id="dopo" class="hide"><p><b style="color:#E7B54A">La terza cifra del forziere.</b><br>Ricordala bene e non dirla a nessuno fuori dalla squadra.</p>' +
+    '<div class="box"><b>Lo scontrino</b>Conservalo con cura: a Natale ti servirà.</div>' +
+    '<div class="box"><b>Stasera</b>La carta della missione va nell’album.</div>' +
+    '<button class="btn sec" id="again">Ascolta di nuovo</button></div>';
+  var c = document.getElementById('c'), dopo = document.getElementById('dopo'), t = null;
+  function mostra(){ c.classList.add('on'); dopo.classList.remove('hide'); try { localStorage.setItem('m3_cifra','1'); } catch (e) {} }
+  if (visto) { document.getElementById('go').style.display = 'none'; mostra(); }
+  function play(){ try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {} }
+  document.getElementById('go').onclick = function(){
+    this.style.display = 'none'; play();
+    v.ontimeupdate = function(){ if (v.currentTime >= QUANDO) { v.ontimeupdate = null; mostra(); } };
+    t = setTimeout(mostra, (QUANDO + 6) * 1000);
+  };
+  document.getElementById('again').onclick = play;
+})();
+</script>
+</body>
+</html>

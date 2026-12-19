@@ -27,8 +27,27 @@ p{font-size:19px;line-height:1.45;color:#f3ead6;max-width:330px;margin:10px auto
 <div class="tag">★ MISSIONE ★</div>
 <div id="out">
 <h1>Non ancora, Filippo!</h1>
-<p>Questo sigillo si sveglia solo quando sarai arrivato al punto d’incontro, domani.</p>
-<p>Intanto pianificate il viaggio, e tenete i telefoni carichi.</p>
+<p>Questo sigillo si sveglia solo quando sarai arrivato al punto d’incontro.</p>
+<p>Tieni il telefono carico.</p>
 </div>
+<audio id="v" src="/audio/m/m2_filippo_arrivo.mp3?v=1" preload="auto" playsinline></audio>
+<script>
+(function(){
+  var ATTIVA = Date.UTC(2026, 11, 19, 10, 30);
+  var prova = /[?&]prova=1/.test(location.search);
+  if (!(prova || Date.now() >= ATTIVA)) return;
+  var v = document.getElementById('v');
+  document.getElementById('out').innerHTML =
+    '<h1>Sei arrivato, Filippo!</h1><p>Il calendario ti ha seguito fin qui. Ha qualcosa da dirti.</p>' +
+    '<button class="btn" id="go">▶ Ascolta</button>' +
+    '<div id="dopo" class="hide">' +
+    '<div class="box"><b>Via Fatebenefratelli, civico 21</b>Dove le forbici lavorano e le poltrone aspettano.</div>' +
+    '<p>Entra con papà: ti stanno aspettando.</p>' +
+    '<button class="btn sec" id="again">Ascolta di nuovo</button></div>';
+  function play(){ try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function(){}); } catch (e) {} }
+  document.getElementById('go').onclick = function(){ this.style.display = 'none'; document.getElementById('dopo').classList.remove('hide'); play(); };
+  document.getElementById('again').onclick = play;
+})();
+</script>
 </body>
 </html>
