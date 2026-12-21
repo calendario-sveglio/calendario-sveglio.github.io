@@ -12,6 +12,10 @@ body{padding:calc(8px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area
 .top small{display:block;color:var(--soft);font-size:13px}
 .top b{font-family:Fredoka,Nunito,sans-serif;font-weight:600;font-size:22px;color:var(--gold)}
 .hero{position:relative;margin:0 -12px;aspect-ratio:900/720;transition:filter 1.2s ease}
+.stella{position:absolute;left:43.3%;top:.3%;width:12.6%;height:14.9%;pointer-events:none;clip-path:polygon(50% 0%,61.5% 36%,99% 37%,68.5% 59%,80% 96%,50% 73%,20% 96%,31.5% 59%,1% 37%,38.5% 36%);-webkit-backdrop-filter:grayscale(.85) brightness(.5);backdrop-filter:grayscale(.85) brightness(.5);transition:opacity 2s}
+.stella.accesa{opacity:0}
+.stella-luce{position:absolute;left:39%;top:-4%;width:21%;height:25%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(255,230,150,.75),rgba(255,214,120,0) 65%);opacity:0;transition:opacity 2s}
+.stella-luce.accesa{opacity:1;animation:breathe 3s ease-in-out infinite}
 .hero img{width:100%;height:100%;display:block;object-fit:cover}
 .asleep .hero{filter:brightness(.62) saturate(.8)}
 .zz{position:absolute;right:16%;top:18%;font:600 22px Fredoka,Nunito,sans-serif;color:var(--gold-l);opacity:0;transition:opacity 1s}
@@ -62,7 +66,8 @@ body{padding:calc(8px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area
 <polygon points="100.0,52.0 114.7,81.8 147.6,86.5 123.8,109.7 129.4,142.5 100.0,127.0 70.6,142.5 76.2,109.7 52.4,86.5 85.3,81.8" fill="none" stroke="#fff3c9" stroke-opacity=".45" stroke-width="3" stroke-linejoin="round"/></svg></div><p class="t">Shhh… sto ancora dormendo</p><p>Mi sveglio stasera alle 21.30.</p><p class="small" style="margin-bottom:0">Mancano</p><p id="acd"></p></div>
 <div class="w asleep" id="app">
 <header class="top"><small id="data"></small><b id="hi">Il calendario</b></header>
-<div class="hero"><img src="/img/albero.webp" alt="L'albero di legno del calendario con Babbo Natale e i due elfi" onerror="this.src='/img/albero.jpg'"><span class="zz" aria-hidden="true">z z z</span></div>
+<div class="hero"><img src="/img/albero.webp" alt="L'albero di legno del calendario con Babbo Natale e i due elfi" onerror="this.src='/img/albero.jpg'"><span class="zz" aria-hidden="true">z z z</span><span class="stella-luce" id="stLuce" aria-hidden="true"></span><span class="stella" id="stOmbra" aria-hidden="true"></span></div>
+<script>(function(){var ACCESA=Date.UTC(2026,11,24,20,0,0);function f(){var on=Date.now()>=ACCESA||/[?&]stella=1/.test(location.search);document.getElementById("stOmbra").classList.toggle("accesa",on);document.getElementById("stLuce").classList.toggle("accesa",on);}f();setInterval(f,60000);})();</script>
 <div class="cab blue">
  <div class="dr big wood" data-n="6"><span class="word">Buon</span><span class="n">6</span><svg class="scene" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34 Q50 18 100 30 T200 26 V60 H0Z" fill="#f4f7ff"/><path d="M0 44 Q60 32 120 42 T200 40 V60 H0Z" fill="#dfe7fb"/><g fill="#2f6b45"><path d="M150 40 l8-16 8 16z"/><path d="M162 42 l6-12 6 12z"/><path d="M28 38 l7-14 7 14z"/></g></svg></div>
  <div class="dr big wood" data-n="24"><span class="word">Natale</span><span class="n">24</span><svg class="scene" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30 Q60 40 110 28 T200 34 V60 H0Z" fill="#f4f7ff"/><path d="M0 46 Q70 36 140 46 T200 44 V60 H0Z" fill="#dfe7fb"/><rect x="128" y="18" width="26" height="14" fill="#c9a24a"/><path d="M124 19 l17-10 17 10z" fill="#fff"/><rect x="138" y="24" width="6" height="8" fill="#5a3b12"/><path d="M40 40 l7-14 7 14z" fill="#2f6b45"/></svg></div>
