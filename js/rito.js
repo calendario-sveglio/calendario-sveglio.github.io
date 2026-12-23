@@ -174,7 +174,7 @@ var RITO = (function () {
     'E si addormentò anche lei, cullata, come la stanza più fortunata del mondo.'
   ].map(function (t) { return { t: t, v: 1 }; }) };
   var NEVE = { tipo: 'leggi', titolo: 'Silenzio di neve', strofe: 2, righe: [{"t": "Quando la neve scende piano piano,", "v": 1}, {"t": "non fa rumore, non tende la mano:", "v": 1}, {"t": "si posa sui tetti, sui rami, sui prati,", "v": 1}, {"t": "e copre di bianco i sentieri passati.", "v": 1}, {"t": "La notte ha una voce sottile sottile,", "v": 1}, {"t": "la sente soltanto chi ha il cuore gentile:", "v": 1}, {"t": "il passo di un gatto, il respiro del mare,", "v": 1}, {"t": "la stella che brilla e non sa di brillare.", "v": 1}, {"t": "Stasera, squadra, teniamo il segreto:", "v": 1}, {"t": "un dito sul naso, un passo più quieto.", "v": 1}, {"t": "Perché nel silenzio, se tendi l’orecchio,", "v": 1}, {"t": "Natale bussa piano, come un amico vecchio.", "v": 1}] };
-  var GOZZANO = { tipo: 'ascolta', titolo: 'È nato! Alleluia!', autore: 'Guido Gozzano', voce: 'Nonno Ben', audioSigla: '/audio/r/gozzano_s.mp3?v=1', offset: 6.15, strofe: 2,
+  var GOZZANO = { tipo: 'ascolta', titolo: 'È nato! Alleluia!', autore: 'Guido Gozzano', voce: 'Nonno Ben', audioSigla: '/audio/r/gozzano_s.mp3?v=1', cervello: 's23_rito', ritardo: 3, offset: 6.15, strofe: 2,
     righe: ["È nato il Sovrano Bambino,", "è nato! Alleluia, alleluia!", "La notte che già fu sì buia", "risplende d’un astro divino.", "Orsù, cornamuse, più gaie", "suonate! Squillate, campane!", "Venite, pastori e massaie,", "o genti vicine e lontane!", "Non sete, non molli tappeti,", "ma, come nei libri hanno detto", "da quattromill’anni i profeti,", "un poco di paglia ha per letto.", "Da quattromill’anni s’attese", "quest’ora su tutte le ore.", "È nato, è nato il Signore!", "È nato nel nostro paese!", "Risplende d’un astro divino", "la notte che già fu sì buia.", "È nato il Sovrano Bambino.", "È nato! Alleluia, alleluia!"],
     tempi: [4.4, 6.68, 10.08, 12.24, 14.56, 16.72, 19.28, 21.28, 23.8, 26.4, 28.24, 30.4, 32.72, 34.72, 36.88, 39.28, 41.36, 43.28, 45.72, 47.92],
     fine: 51.6 };
@@ -238,11 +238,12 @@ var RITO = (function () {
     var R = RITI[n];
     if (!R) { onSkip && onSkip(); return false; }
     el.innerHTML = '<h1>Il rito della sera</h1>' +
+      (R.cervello ? '<div class="box"><b>Stasera niente TV</b>La poesia la recita il calendario, dalle sue casse. Voi seguite le parole qui sul telefono: mettetevi vicini, così le vedete tutti.</div>' :
       '<div class="box"><b>Collegate un telefono alla TV</b>' +
       '1. Attivate <b style="display:inline;color:#fff;text-transform:none;letter-spacing:0;font-size:inherit">Non disturbare</b> dal Centro di Controllo (scorrete dall’angolo in alto a destra).<br>' +
       '2. Sempre dal Centro di Controllo toccate <b style="display:inline;color:#fff;text-transform:none;letter-spacing:0;font-size:inherit">Duplica schermo</b> e scegliete l’Apple TV.<br>' +
       '3. Girate il telefono in orizzontale e alzate il volume.</div>' +
-      '<p class="small">Organizzatevi tra voi: potreste, per esempio, fare a turno.</p>' +
+      '<p class="small">Organizzatevi tra voi: potreste, per esempio, fare a turno.</p>') +
       '<p style="font:600 24px Fredoka,Nunito,sans-serif;color:var(--oro);margin:18px 0 0">' + ISTR[R.tipo] + '</p>' +
       '<button class="btn pulse" id="rt-go">▶ Fai partire</button>' +
       '<button class="btn sec" id="rt-again" style="margin-top:22px">Ascolta di nuovo</button>' +
@@ -269,6 +270,9 @@ var RITO = (function () {
     /* un solo lettore audio, avviato nell'istante del tocco: sigla, tic e canto sono nello stesso file */
     var au = new Audio(R.tipo !== 'leggi' ? R.audioSigla : '/audio/r/sigla.mp3'); au.playsInline = true; au.preload = 'auto';
     var tStart = performance.now(), audioOk = false;
+    /* sera 23: la voce esce dalle casse del calendario; il telefono resta muto e mostra solo il testo */
+    var CERV = !!(R.cervello && window.CS), RIT = CERV ? (R.ritardo || 0) : 0;
+    if (CERV) { au.muted = true; try { fetch('https://script.google.com/macros/s/AKfycbz1miY9I99etPtwDBb3Lllc3_z4O6n8fuZlp5qjT6iWL9MWs9VLR5CdBmaAmmR3p2RKiA/exec?k=lucciola24&fase=voce&a=' + R.cervello + '&_=' + Date.now(), { mode: 'no-cors', credentials: 'omit' }).catch(function () {}); } catch (e) {} }
     var p = au.play(); if (p && p.then) p.then(function () { audioOk = true; }).catch(function () { blocco(); }); else audioOk = true;
     function blocco() {
       ov.classList.remove('rt-hide');
@@ -276,10 +280,13 @@ var RITO = (function () {
       $('rt-un').onclick = function () { au.currentTime = 0; tStart = performance.now(); au.play().then(function () { audioOk = true; barra(); }).catch(function () {}); };
       $('rt-stop').onclick = chiudi;
     }
-    function barra() { $('rt-bar').innerHTML = '<button id="rt-stop">Ferma</button>'; $('rt-stop').onclick = chiudi; }
+    function barra() {
+      $('rt-bar').innerHTML = (CERV && au.muted ? '<button id="rt-qui">Non sento il calendario: ascolta qui</button>' : '') + '<button id="rt-stop">Ferma</button>'; $('rt-stop').onclick = chiudi;
+      if ($('rt-qui')) $('rt-qui').onclick = function () { au.muted = false; RIT = 0; barra(); };
+    }
     function chiudi() { chiuso = true; cancelAnimationFrame(raf); try { au.pause(); } catch (e) {} ov.remove(); }
     barra();
-    function clock() { return audioOk && !au.paused ? au.currentTime : (audioOk ? au.currentTime : (performance.now() - tStart) / 1000); }
+    function clock() { return (audioOk && !au.paused ? au.currentTime : (audioOk ? au.currentTime : (performance.now() - tStart) / 1000)) - RIT; }
     var lastI = -2;
     function fit(el) {
       if (R.tipo === 'leggi') return;
