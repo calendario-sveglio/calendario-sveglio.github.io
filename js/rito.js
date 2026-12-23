@@ -238,7 +238,7 @@ var RITO = (function () {
     var R = RITI[n];
     if (!R) { onSkip && onSkip(); return false; }
     el.innerHTML = '<h1>Il rito della sera</h1>' +
-      (R.cervello ? '<div class="box"><b>Stasera niente TV</b>La poesia la recita il calendario, dalle sue casse. Voi seguite le parole qui sul telefono: mettetevi vicini, così le vedete tutti.</div>' :
+      (R.cervello ? '<div class="box"><b>Stasera niente TV</b>La poesia la recita il calendario, dalle sue casse. Venite tutti vicino al telefono, anche nonni e zii, e seguite le parole qui sullo schermo.</div>' :
       '<div class="box"><b>Collegate un telefono alla TV</b>' +
       '1. Attivate <b style="display:inline;color:#fff;text-transform:none;letter-spacing:0;font-size:inherit">Non disturbare</b> dal Centro di Controllo (scorrete dall’angolo in alto a destra).<br>' +
       '2. Sempre dal Centro di Controllo toccate <b style="display:inline;color:#fff;text-transform:none;letter-spacing:0;font-size:inherit">Duplica schermo</b> e scegliete l’Apple TV.<br>' +
