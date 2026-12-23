@@ -74,7 +74,9 @@
     curN = n;
     stage.className = 'stage open';
     setTimeout(function () {
-      out.innerHTML = '<h1>Aprite il cassetto ' + n + '</h1><p>Prendete la decorazione e appendetela a un pomello dell’albero.</p><button class="btn pulse" id="hang">Fatto, appesa!</button>';
+      out.innerHTML = (n == 23)
+        ? '<h1>La pallina 23 si è svegliata</h1><p>È di vetro e delicata: lasciatela lì dov’è, nella neve.</p><button class="btn pulse" id="hang">Fatto!</button>'
+        : '<h1>Aprite il cassetto ' + n + '</h1><p>Prendete la decorazione e appendetela a un pomello dell’albero.</p><button class="btn pulse" id="hang">Fatto, appesa!</button>';
       document.getElementById('hang').onclick = appesa;
     }, 1500);
   }
@@ -138,7 +140,7 @@
       if (r.rito) return indizioView(r.indizio);
       stage.className = 'stage soft';
       if (!(window.RITO && RITO.lancio(out, curN, fineRito, fineRito))) fineRito();
-    }).catch(function () { b.disabled = false; b.textContent = 'Riprova: Fatto, appesa!'; });
+    }).catch(function () { b.disabled = false; b.textContent = (curN == 23) ? 'Riprova: Fatto!' : 'Riprova: Fatto, appesa!'; });
   }
   function again() {
     var b = document.getElementById('again'); b.disabled = true; b.textContent = 'Il calendario ripete…';
