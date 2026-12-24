@@ -74,7 +74,9 @@
     curN = n;
     stage.className = 'stage open';
     setTimeout(function () {
-      out.innerHTML = (n == 23)
+      out.innerHTML = (n == 24)
+        ? '<h1>L’ultimo cassetto si è aperto!</h1><p>Venite tutti vicino al telefono: tra poco si canta.</p><button class="btn pulse" id="hang">Fatto!</button>'
+        : (n == 23)
         ? '<h1>La pallina 23 si è svegliata</h1><p>È di vetro e delicata: lasciatela lì dov’è, nella neve.</p><button class="btn pulse" id="hang">Fatto!</button>'
         : '<h1>Aprite il cassetto ' + n + '</h1><p>Prendete la decorazione e appendetela a un pomello dell’albero.</p><button class="btn pulse" id="hang">Fatto, appesa!</button>';
       document.getElementById('hang').onclick = appesa;
@@ -129,7 +131,11 @@
       '<p class="small">Seguite l’indizio. Quando trovate qualcosa con la mia etichetta, portatelo vicino al calendario e appoggiate il telefono sopra. Potrei avere ancora qualcosa da dirvi.</p><button class="btn sec" id="again">Ascolta di nuovo</button>' + casa();
     document.getElementById('again').onclick = again;
   }
+  function regali() {
+    out.innerHTML = '<h1>E adesso… i regali!</h1><p>Apriteli con calma. Il calendario vi aspetta qui: quando avrete finito, avrà ancora qualcosa da dirvi.</p>';
+  }
   function fineRito() {
+    if (curN == 24) { regali(); return; }
     out.innerHTML = '<h1>Ascoltate il calendario…</h1>';
     CS.api({ a: 'rito', p: who, dev: CS.dev() }).then(function (r) { indizioView(r.indizio); })
       .catch(function () { out.innerHTML = '<h1>Non riesco a sentirti</h1><button class="btn" id="rr">Riprova</button>'; document.getElementById('rr').onclick = fineRito; });
@@ -139,8 +145,9 @@
     CS.api({ a: 'hang', p: who, dev: CS.dev() }).then(function (r) {
       if (r.rito) return indizioView(r.indizio);
       stage.className = 'stage soft';
+      if (curN == 24) regali();
       if (!(window.RITO && RITO.lancio(out, curN, fineRito, fineRito))) fineRito();
-    }).catch(function () { b.disabled = false; b.textContent = (curN == 23) ? 'Riprova: Fatto!' : 'Riprova: Fatto, appesa!'; });
+    }).catch(function () { b.disabled = false; b.textContent = (curN == 23 || curN == 24) ? 'Riprova: Fatto!' : 'Riprova: Fatto, appesa!'; });
   }
   function again() {
     var b = document.getElementById('again'); b.disabled = true; b.textContent = 'Il calendario ripete…';

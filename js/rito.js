@@ -1,6 +1,7 @@
 /* Il rito della sera: schermata TV, pulsante «Fai partire», karaoke o lettura a turno */
 var RITO = (function () {
   var S1 = ["Tu scendi dalle stelle,", "o Re del Cielo,", "e vieni in una grotta", "al freddo e al gelo.", "E vieni in una grotta", "al freddo e al gelo.", "O Bambino mio divino,", "io ti vedo qui a tremar;", "o Dio beato!", "Ahi, quanto ti costò", "l'avermi amato!", "Ahi, quanto ti costò", "l'avermi amato!"];
+  var S3 = ["Tu lasci il bel gioir", "del divin seno,", "per giungere a penar", "su questo fieno.", "Per giungere a penar", "su questo fieno.", "Dolce amore del mio core,", "dove amor ti trasportò?", "O Gesù mio,", "perché tanto patir?", "Per amor mio!", "Perché tanto patir?", "Per amor mio!"];
   var S2 = ["A te, che sei del mondo", "il Creatore,", "mancano panni e fuoco,", "o mio Signore!", "Mancano panni e fuoco,", "o mio Signore!", "Caro eletto Pargoletto,", "quanto questa povertà", "più m'innamora,", "giacché ti fece amor", "povero ancora.", "Giacché ti fece amor", "povero ancora."];
   var TUSCENDI = { tipo: 'canto', titolo: 'Tu scendi dalle stelle', audio: '/audio/r/k7tq2m.mp3', audioSigla: '/audio/r/k7tq2m_s.mp3', offset: 7.7,
     righe: S1.map(function (t) { return { t: t, v: 1 }; }).concat(S2.map(function (t) { return { t: t, v: 2 }; })),
@@ -205,7 +206,13 @@ var RITO = (function () {
     righe: [{"t": "Dashing through the snow,", "v": 1}, {"t": "in a one-horse open sleigh,", "v": 1}, {"t": "o’er the fields we go,", "v": 1}, {"t": "laughing all the way.", "v": 1}, {"t": "Bells on bobtail ring,", "v": 1}, {"t": "making spirits bright,", "v": 1}, {"t": "what fun it is to ride and sing", "v": 1}, {"t": "a sleighing song tonight!", "v": 1}, {"t": "Jingle bells, jingle bells,", "v": 2}, {"t": "jingle all the way!", "v": 2}, {"t": "Oh, what fun it is to ride", "v": 2}, {"t": "in a one-horse open sleigh, hey!", "v": 2}, {"t": "Jingle bells, jingle bells,", "v": 2}, {"t": "jingle all the way!", "v": 2}, {"t": "Oh, what fun it is to ride", "v": 2}, {"t": "in a one-horse open sleigh!", "v": 2}, {"t": "A day or two ago", "v": 3}, {"t": "I thought I’d take a ride,", "v": 3}, {"t": "and soon Miss Fanny Bright", "v": 3}, {"t": "was seated by my side.", "v": 3}, {"t": "The horse was lean and lank,", "v": 3}, {"t": "misfortune seemed his lot,", "v": 3}, {"t": "he got into a drifted bank", "v": 3}, {"t": "and we, we got upset!", "v": 3}, {"t": "Jingle bells, jingle bells,", "v": 4}, {"t": "jingle all the way!", "v": 4}, {"t": "Oh, what fun it is to ride", "v": 4}, {"t": "in a one-horse open sleigh, hey!", "v": 4}, {"t": "Jingle bells, jingle bells,", "v": 4}, {"t": "jingle all the way!", "v": 4}, {"t": "Oh, what fun it is to ride", "v": 4}, {"t": "in a one-horse open sleigh!", "v": 4}, {"t": "A day or two ago,", "v": 5}, {"t": "the story I must tell,", "v": 5}, {"t": "I went out on the snow", "v": 5}, {"t": "and on my back I fell.", "v": 5}, {"t": "A gent was riding by", "v": 5}, {"t": "in a one-horse open sleigh,", "v": 5}, {"t": "he laughed as there I sprawling lie,", "v": 5}, {"t": "but quickly drove away!", "v": 5}, {"t": "Jingle bells, jingle bells,", "v": 6}, {"t": "jingle all the way!", "v": 6}, {"t": "Oh, what fun it is to ride", "v": 6}, {"t": "in a one-horse open sleigh, hey!", "v": 6}, {"t": "Jingle bells, jingle bells,", "v": 6}, {"t": "jingle all the way!", "v": 6}, {"t": "Oh, what fun it is to ride", "v": 6}, {"t": "in a one-horse open sleigh!", "v": 6}, {"t": "Now the ground is white,", "v": 7}, {"t": "go it while you’re young,", "v": 7}, {"t": "take the girls tonight", "v": 7}, {"t": "and sing this sleighing song.", "v": 7}, {"t": "Just get a bob-tailed bay,", "v": 7}, {"t": "two-forty as his speed,", "v": 7}, {"t": "hitch him to an open sleigh", "v": 7}, {"t": "and crack! you’ll take the lead!", "v": 7}, {"t": "Jingle bells, jingle bells,", "v": 8}, {"t": "jingle all the way!", "v": 8}, {"t": "Oh, what fun it is to ride", "v": 8}, {"t": "in a one-horse open sleigh, hey!", "v": 8}, {"t": "Jingle bells, jingle bells,", "v": 8}, {"t": "jingle all the way!", "v": 8}, {"t": "Oh, what fun it is to ride", "v": 8}, {"t": "in a one-horse open sleigh!", "v": 8}],
     tempi: [0.0, 2.02, 4.62, 6.92, 9.23, 11.54, 13.56, 15.87, 18.46, 20.77, 23.08, 25.1, 27.69, 30.0, 32.31, 34.33, 36.92, 38.94, 41.54, 43.84, 46.15, 48.46, 50.48, 52.79, 55.38, 57.69, 60.0, 62.02, 64.61, 66.92, 69.23, 71.25, 73.85, 75.87, 78.47, 80.77, 83.08, 85.39, 87.41, 89.72, 92.31, 94.62, 96.93, 98.95, 101.54, 103.85, 106.16, 108.18, 110.77, 112.79, 115.39, 117.69, 120.0, 122.31, 124.33, 126.64, 129.23, 131.54, 133.85, 135.87, 138.46, 140.77, 143.08, 145.1],
     fine: 147.69, strofe: 8 };
-  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA, 9: DUEMETA, 10: PRESEPIO, 11: WEWISH, 12: DECK, 13: TANN, 14: STANZA, 15: NEVE, 16: PASCOLI_NEVE, 17: FARO, 18: ADESTE, 19: NOTTE, 20: SILENT, 21: JINGLE4, 23: GOZZANO };
+  /* notte del 24: tre strofe, la base suona dalle casse del calendario (comando del motore al «Fatto»), il telefono resta muto e mostra il karaoke */
+  var T1 = TUSCENDI.tempi, PER = 55.41;
+  var TUSCENDI3 = { tipo: 'canto', titolo: 'Tu scendi dalle stelle', audioSigla: '/audio/r/tuscendi3_s.mp3?v=1', offset: 7.7, casse: true, ritardo: 5.5,
+    righe: S1.map(function (t) { return { t: t, v: 1 }; }).concat(S2.map(function (t) { return { t: t, v: 2 }; })).concat(S3.map(function (t) { return { t: t, v: 3 }; })),
+    tempi: T1.concat(T1.slice(13).map(function (x) { return +(x + PER).toFixed(2); })),
+    fine: +(TUSCENDI.fine + PER).toFixed(2), strofe: 3 };
+  var RITI = { 1: TUSCENDI, 2: ELFO, 3: LUCINA, 4: LUCCIOLE, 5: CIARAMELLE, 6: JINGLE, 7: QUADERNO, 8: SEDIA, 9: DUEMETA, 10: PRESEPIO, 11: WEWISH, 12: DECK, 13: TANN, 14: STANZA, 15: NEVE, 16: PASCOLI_NEVE, 17: FARO, 18: ADESTE, 19: NOTTE, 20: SILENT, 21: JINGLE4, 23: GOZZANO, 24: TUSCENDI3 };
   var ISTR = { canto: 'Stasera cantiamo insieme', leggi: 'Stasera leggiamo a turno', ascolta: 'Stasera ascoltiamo' };
 
   function css() {
@@ -237,6 +244,7 @@ var RITO = (function () {
   function lancio(el, n, onDone, onSkip) {
     var R = RITI[n];
     if (!R) { onSkip && onSkip(); return false; }
+    if (R.casse && window.CS) { gioca(R, onDone); return true; }
     el.innerHTML = '<h1>Il rito della sera</h1>' +
       (R.cervello ? '<div class="box"><b>Stasera niente TV</b>La poesia la recita il calendario, dalle sue casse. Venite tutti vicino al telefono, anche nonni e zii, e seguite le parole qui sullo schermo.</div>' :
       '<div class="box"><b>Collegate un telefono alla TV</b>' +
@@ -271,8 +279,8 @@ var RITO = (function () {
     var au = new Audio(R.tipo !== 'leggi' ? R.audioSigla : '/audio/r/sigla.mp3'); au.playsInline = true; au.preload = 'auto';
     var tStart = performance.now(), audioOk = false;
     /* sera 23: la voce esce dalle casse del calendario; il telefono resta muto e mostra solo il testo */
-    var CERV = !!(R.cervello && window.CS), RIT = CERV ? (R.ritardo || 0) : 0;
-    if (CERV) { au.muted = true; try { fetch('https://script.google.com/macros/s/AKfycbz1miY9I99etPtwDBb3Lllc3_z4O6n8fuZlp5qjT6iWL9MWs9VLR5CdBmaAmmR3p2RKiA/exec?k=lucciola24&fase=voce&a=' + R.cervello + '&_=' + Date.now(), { mode: 'no-cors', credentials: 'omit' }).catch(function () {}); } catch (e) {} }
+    var CERV = !!((R.cervello || R.casse) && window.CS), RIT = CERV ? (R.ritardo || 0) : 0;
+    if (CERV) { au.muted = true; if (R.cervello) try { fetch('https://script.google.com/macros/s/AKfycbz1miY9I99etPtwDBb3Lllc3_z4O6n8fuZlp5qjT6iWL9MWs9VLR5CdBmaAmmR3p2RKiA/exec?k=lucciola24&fase=voce&a=' + R.cervello + '&_=' + Date.now(), { mode: 'no-cors', credentials: 'omit' }).catch(function () {}); } catch (e) {} }
     var p = au.play(); if (p && p.then) p.then(function () { audioOk = true; }).catch(function () { blocco(); }); else audioOk = true;
     function blocco() {
       ov.classList.remove('rt-hide');
