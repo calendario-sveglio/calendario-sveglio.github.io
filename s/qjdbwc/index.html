@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Missione</title>
+<title>Missione · Missione</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0C1C41">
 <style>
@@ -24,8 +24,24 @@ p{font-size:19px;line-height:1.45;color:#f3ead6;max-width:330px;margin:10px auto
 </style>
 </head>
 <body>
-<div class="tag">★ MISSIONE ★</div>
-<h1>Shhh…</h1>
-<p>Questa busta si sta ancora svegliando.<br>Riprova tra un po’.</p>
+<div class="tag">★ MISSIONE COMPIUTA ★</div>
+<div id="out">
+<h1>Brava, Custode!</h1>
+<p>Ti sei presa la tua ora: era questa la missione.</p>
+<button class="btn" id="go">Scopri la tua cifra</button>
+<div class="cifra" id="c">4</div>
+<div id="dopo" class="hide">
+<p><b style="color:#E7B54A">L’ultima cifra del forziere.</b><br>Tienila per te: non dirla a nessuno.</p>
+<div class="box"><b>Lo scontrino</b>Nella busta c’è lo scontrino con il numero. Tienilo tu, al sicuro: lo consegnerai ai postini dopo l’arrivo di Babbo Natale, quando arriverà il momento di completare il calendario.</div>
+</div>
+</div>
+<script>
+(function(){
+  var c=document.getElementById('c'), d=document.getElementById('dopo'), g=document.getElementById('go');
+  function mostra(){ g.style.display='none'; c.classList.add('on'); d.classList.remove('hide'); try{localStorage.setItem('mv_cifra','1');}catch(e){} }
+  try{ if(localStorage.getItem('mv_cifra')==='1') mostra(); }catch(e){}
+  g.onclick=mostra;
+})();
+</script>
 </body>
 </html>
