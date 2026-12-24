@@ -28,19 +28,25 @@ p{font-size:19px;line-height:1.45;color:#f3ead6;max-width:330px;margin:10px auto
 <div id="out">
 <h1>Brava, Custode!</h1>
 <p>Ti sei presa la tua ora: era questa la missione.</p>
-<button class="btn" id="go">Scopri la tua cifra</button>
+<button class="btn" id="go">▶ Ascolta</button>
 <div class="cifra" id="c">4</div>
 <div id="dopo" class="hide">
 <p><b style="color:#E7B54A">L’ultima cifra del forziere.</b><br>Tienila per te: non dirla a nessuno.</p>
 <div class="box"><b>Lo scontrino</b>Nella busta c’è lo scontrino con il numero. Tienilo tu, al sicuro: lo consegnerai ai postini dopo l’arrivo di Babbo Natale, quando arriverà il momento di completare il calendario.</div>
+<button class="btn sec" id="again">Ascolta di nuovo</button>
 </div>
 </div>
+<audio id="v" src="/audio/m/mv_valentina_cifra.mp3?v=1" preload="auto" playsinline></audio>
 <script>
 (function(){
-  var c=document.getElementById('c'), d=document.getElementById('dopo'), g=document.getElementById('go');
+  var QUANDO=11.3, v=document.getElementById('v'), c=document.getElementById('c'), d=document.getElementById('dopo'), g=document.getElementById('go');
   function mostra(){ g.style.display='none'; c.classList.add('on'); d.classList.remove('hide'); try{localStorage.setItem('mv_cifra','1');}catch(e){} }
+  function play(){ try{ v.currentTime=0; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }catch(e){} }
   try{ if(localStorage.getItem('mv_cifra')==='1') mostra(); }catch(e){}
-  g.onclick=mostra;
+  g.onclick=function(){ g.style.display='none'; play();
+    v.ontimeupdate=function(){ if(v.currentTime>=QUANDO){ v.ontimeupdate=null; mostra(); } };
+    setTimeout(mostra,(QUANDO+6)*1000); };
+  document.getElementById('again').onclick=play;
 })();
 </script>
 </body>
