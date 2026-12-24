@@ -36,11 +36,13 @@ p{font-size:19px;line-height:1.45;color:#f3ead6;max-width:330px;margin:10px auto
   var ATTIVA = Date.UTC(2026, 11, 24, 7, 0);
   var QUANDO = '';
   var DOVE = '';
+  var MAPPA = 'https://share.google/LlgnSjWcEPjSVZCrT';
   var prova = /[?&]prova=1/.test(location.search);
   if (!(prova || Date.now() >= ATTIVA)) return;
   var html = '<h1>È arrivato il tuo momento!</h1><p>Oggi un’ora è tutta per te: non pensare a nient’altro se non a Valentina.</p>';
   if (QUANDO) html += '<div class="box"><b>' + QUANDO + '</b>' + DOVE + '</div>';
   else html += '<p>I postini ti daranno tutti i dettagli.</p>';
+  if (MAPPA) html += '<a class="btn" href="' + MAPPA + '" style="text-decoration:none;display:inline-block">Ecco dove ti aspettano</a>';
   document.getElementById('out').innerHTML = html;
 })();
 </script>
